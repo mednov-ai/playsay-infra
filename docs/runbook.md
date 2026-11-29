@@ -308,6 +308,10 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Classroom game synchronization and material sizing — 2026-11-29
+
+Release `01.008.01` updates the web image for shared game moves, desktop game height and width-based worksheet image sizing. The ordinary collaboration socket carries production game moves through the existing regional proxy. See the [production verification and rollback](../migrations/ax41/evidence/20261129-release-01.008.01-classroom-game-sync.md).
+
 ### Responsive classroom image layout — 2026-11-25
 
 Release `01.008.00` migrated existing HTML games into the library and enabled production game writes and whiteboards. Keep compatible readers for pinned revisions during recovery. See the [production cutover, data checks and recovery boundary](../migrations/ax41/evidence/20261126-release-01.008.00.md).
