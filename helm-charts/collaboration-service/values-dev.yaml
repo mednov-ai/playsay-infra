@@ -21,7 +21,7 @@ collaboration:
   connectionDiagnostics:
     enabled: true
   existingSecret: playsay-collaboration
-  gameRealtimeMode: primary
+  gameRealtimeMode: shadow
   externalActivityRealtime:
     enabled: true
     required: true
