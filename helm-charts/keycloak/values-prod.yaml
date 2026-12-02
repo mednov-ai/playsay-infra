@@ -5,18 +5,18 @@ theme:
     - https://online.honey.school
 image:
   repository: ghcr.io/mednov-ai/playsay-keycloak
-  tag: "keycloak-release-01.008.04-58"
-  digest: sha256:ef184ba48ead1bd815a11ed7bb64b41fd5af977f3d3661d443bbe6695e49f5e0
+  tag: "keycloak-release-01.008.04-60"
+  digest: sha256:3be0587c0f528b158b46263745e1a9a0411e2eb6bd06aad3b63b67904cec9974
   pullPolicy: IfNotPresent
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: keycloak-release-01.008.04-58
-  number: "58"
+  name: keycloak-release-01.008.04-60
+  number: "60"
   branch: release/01.008.04
   branchLabel: keycloak-release-01.008.04
-  commit: ff4365cdd64bb9b0ee0220a0fafae3ef92e6e9ae
-  commitShort: ff4365cdd64b
+  commit: dacbe23b34c1659302331126239bb07b32f35a04
+  commitShort: dacbe23b34c1
 global:
   security:
     allowInsecureImages: true
