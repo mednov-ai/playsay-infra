@@ -1,17 +1,20 @@
 schemaVersion: 1
-status: ready
-releaseBranch: "release/01.008.01"
-baseRelease: "release/01.008.00"
-basePlatformCommit: "7b1e5bfcbf4182c59d5801284136a24306fe5607"
+status: building
+releaseBranch: "release/01.008.02"
+baseRelease: "release/01.008.01"
+basePlatformCommit: "dbb0244f73e0fdf2eb63f63947c14cedcdad3863"
 releaseKind: "hotfix"
-integratedDevCommit: "dbb0244f73e0fdf2eb63f63947c14cedcdad3863"
-baseInfraCommit: "2d3967e399679cfc64d129192aac164c45f798b9"
-platformCommit: "dbb0244f73e0fdf2eb63f63947c14cedcdad3863"
+integratedDevCommit: "a29d4328c4aca3442712eee1dbbd2bb498f1f897"
+baseInfraCommit: "194157dc0c4413870c907f680f0e2a66d48287c1"
+platformCommit: "a29d4328c4aca3442712eee1dbbd2bb498f1f897"
 affectedTargets:
+  - "api-gateway"
+  - "vocabulary-service"
   - "web-app"
+  - "keyboard-app"
 validationSuites:
   - "smoke-syntax"
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "135"
-updatedAt: "2026-11-29T11:39:26Z"
+  build: "136"
+updatedAt: "2026-12-02T10:36:00Z"
