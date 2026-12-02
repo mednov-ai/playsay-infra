@@ -9,6 +9,8 @@ case "$rollback" in ''|--media-rollback) ;; *) echo 'Unknown routing review opti
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 values=helm-charts/api-gateway/values-prod.yaml
 cd "$repo_dir"
+# The release finalizer invokes this infra-owned routing gate before marking a candidate ready.
+sh scripts/validate-user-deletion-routing.sh
 candidate_signaling=$(yq -r '.livekit.regionalRelay.signalingMode // "off"' "$values")
 candidate_media=$(yq -r '.livekit.regionalRelay.mediaMode // "off"' "$values")
 base_values=$(git show "$base_ref:$values")

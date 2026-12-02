@@ -103,6 +103,10 @@ registrationService:
   baseUrl: http://registration-service.playsay-prod.svc.cluster.local
   existingSecret: playsay-registration
   serviceTokenKey: service-token
+userData:
+  aiTutorBaseUrl: http://ai-tutor-service.playsay-prod.svc.cluster.local
+  vocabularyBaseUrl: http://vocabulary-service.playsay-prod.svc.cluster.local
+  keyboardBaseUrl: http://keyboard-service.playsay-prod.svc.cluster.local
 emailService:
   baseUrl: http://email-service.playsay-prod.svc.cluster.local
   existingSecret: playsay-email
