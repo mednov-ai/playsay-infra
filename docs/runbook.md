@@ -308,6 +308,16 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Classroom image fit and inline lesson vocabulary — 2026-12-02
+
+Release `01.008.02` updates the api-gateway, vocabulary-service, web and keyboard images:
+- classroom image fitting;
+- page list in the lesson panel;
+- inline lesson vocabulary under the cameras;
+- lesson-scoped translation edits.
+
+There is no schema change. See the [production verification, timing and rollback](../migrations/ax41/evidence/20261202-release-01.008.02-classroom-image-fit-vocabulary.md).
+
 ### Classroom game synchronization and material sizing — 2026-11-29
 
 Release `01.008.01` updates the web image for shared game moves, desktop game height and width-based worksheet image sizing. The ordinary collaboration socket carries production game moves through the existing regional proxy. See the [production verification and rollback](../migrations/ax41/evidence/20261129-release-01.008.01-classroom-game-sync.md).
