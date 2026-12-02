@@ -26,6 +26,14 @@ registrationService:
   lessonAuth:
     issuer: https://ops.honey.school/keycloak/realms/playsay
     allowedCallbackOrigins: https://online.honey.school,https://online.honeyschool.ru
+  lessonGuest:
+    realm: playsay-lesson-guest
+    clientId: playsay-lesson-guest
+    issuer: https://ops.honey.school/keycloak/realms/playsay-lesson-guest
+    adminClientId: playsay-guest-admin
+    existingSecret: playsay-lesson-guest
+    adminClientSecretKey: admin-client-secret
+    providerTokenKey: provider-token
   publicBaseUrl: https://online.honeyschool.ru
   keycloak:
     baseUrl: http://keycloak.keycloak.svc.cluster.local/keycloak

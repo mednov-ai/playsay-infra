@@ -27,6 +27,9 @@ websocket:
 auth:
   issuerUri: https://ops.honey.school/keycloak/realms/playsay
   jwkSetUri: http://keycloak.keycloak.svc.cluster.local/keycloak/realms/playsay/protocol/openid-connect/certs
+lessonGuest:
+  issuerUri: https://ops.honey.school/keycloak/realms/playsay-lesson-guest
+  jwkSetUri: http://keycloak.keycloak.svc.cluster.local/keycloak/realms/playsay-lesson-guest/protocol/openid-connect/certs
 lessonAccess:
   enabled: true
   oidcCallback: https://online.honey.school/auth/callback
