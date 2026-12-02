@@ -13,6 +13,8 @@ test("routing gate rejects old source, silent media loss and missing baseline", 
   const values = media => `livekit:\n  regionalRelay:\n    signalingMode: rf-two-hop\n    mediaMode: ${media}\n`;
   try {
     write("scripts/placeholder", "");
+    // Deletion routing has a separate integration test against the actual API chart.
+    write("scripts/validate-user-deletion-routing.sh", "exit 0\n");
     copyFileSync(resolve(root, "scripts/validate-regional-routing-release.sh"), resolve(temp, "scripts/guard.sh"));
     write("helm-charts/api-gateway/values-prod.yaml", values("rf-turn-relay"));
     const git = (...args) => execFileSync("git", args, { cwd: temp, stdio: "pipe" });

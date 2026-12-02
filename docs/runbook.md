@@ -2393,8 +2393,21 @@ Operational checks:
 ```bash
 kubectl -n playsay-dev get secret playsay-registration -o jsonpath='{.data.service-token}' | wc -c
 kubectl -n playsay-dev get deploy api-gateway registration-service ai-tutor-service vocabulary-service keyboard-service
-kubectl -n playsay-dev logs deploy/api-gateway --since=15m | grep -E 'User-data purge|USER_DELETE_FAILED'
 ```
+
+Before promotion, run `sh scripts/validate-user-deletion-routing.sh` from the candidate checkout. The release finalizer also invokes it through the existing routing gate. It renders the API Deployment for both Argo CD destinations and checks the AI tutor, vocabulary and keyboard URLs against the corresponding Service in each namespace.
+
+If a deletion stops at `LOCAL_CLEANED`, inspect the three URL variables on the ready API pod in the affected cluster and confirm that those Services have ready endpoints. For example, on the production guest:
+
+```bash
+kubectl -n playsay-prod get pods -l app.kubernetes.io/name=api-gateway -o json |
+  jq -r '.items[] | .spec.containers[] | select(.name == "api-gateway") | .env[] |
+    select(.name | test("^PLAYSAY_(AI_TUTOR|VOCABULARY|KEYBOARD)_SERVICE_BASE_URL$")) |
+    [.name, .value] | @tsv'
+kubectl -n playsay-prod get endpointslices -l 'kubernetes.io/service-name in (ai-tutor-service,vocabulary-service,keyboard-service)'
+```
+
+Record only the checkpoint, dependency and failure category in incident evidence, for example `LOCAL_CLEANED / ai-tutor-service / DNS`. After a routing correction has rolled out in a lesson-safe window, use the confirmed administrative deletion action to resume the affected non-legacy operation. Follow the same operation ID to `COMPLETED` and verify the target is absent from active users and Keycloak. Stop a batch if an operation fails. Returning to a revision with known incorrect routes requires keeping the batch stopped.
 
 Do not decode or print the token during normal verification. Role/self/last-admin protections are application checks; Keycloak console changes bypass the app audit and should remain break-glass operations only.
 
