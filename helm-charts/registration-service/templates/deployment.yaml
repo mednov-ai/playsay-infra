@@ -82,6 +82,30 @@ spec:
                   name: {{ .Values.registrationService.lessonAuth.existingSecret | quote }}
                   key: {{ .Values.registrationService.lessonAuth.providerTokenKey | quote }}
                   optional: true
+            {{- with .Values.registrationService.lessonGuest }}
+            {{- if .issuer }}
+            - name: PLAYSAY_LESSON_GUEST_REALM
+              value: {{ .realm | quote }}
+            - name: PLAYSAY_LESSON_GUEST_CLIENT_ID
+              value: {{ .clientId | quote }}
+            - name: PLAYSAY_LESSON_GUEST_ISSUER
+              value: {{ .issuer | quote }}
+            - name: PLAYSAY_LESSON_GUEST_ADMIN_CLIENT_ID
+              value: {{ .adminClientId | quote }}
+            - name: PLAYSAY_LESSON_GUEST_ADMIN_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .existingSecret | quote }}
+                  key: {{ .adminClientSecretKey | quote }}
+                  optional: true
+            - name: PLAYSAY_LESSON_GUEST_PROVIDER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .existingSecret | quote }}
+                  key: {{ .providerTokenKey | quote }}
+                  optional: true
+            {{- end }}
+            {{- end }}
             - name: PLAYSAY_REGISTRATION_TOKEN_TTL_HOURS
               value: {{ .Values.registrationService.tokenTtlHours | quote }}
             - name: PLAYSAY_REGISTRATION_RESEND_COOLDOWN_SECONDS

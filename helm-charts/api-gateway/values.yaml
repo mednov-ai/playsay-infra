@@ -32,6 +32,12 @@ auth:
 whiteboard:
   enabled: false
 
+# Anonymous lesson guests. An empty issuer keeps guest tokens rejected and guest entry unavailable.
+lessonGuest:
+  issuerUri: ""
+  jwkSetUri: ""
+  clientId: playsay-lesson-guest
+
 lessonAccess:
   enabled: false
   existingSecret: playsay-lesson-access

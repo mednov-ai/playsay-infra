@@ -160,14 +160,16 @@ log_format rf_dev_livekit_signal 'msec=$msec request_id=$request_id status=$stat
     }
 {% endif %}
 
-    location = /keycloak/realms/{{ route.realm }} {
+{% for realm in [route.realm] + (route.extra_realms | default([])) %}
+    location = /keycloak/realms/{{ realm }} {
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
 
-    location ^~ /keycloak/realms/{{ route.realm }}/ {
+    location ^~ /keycloak/realms/{{ realm }}/ {
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
 
+{% endfor %}
     location ^~ /keycloak/resources/ {
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
@@ -259,6 +261,12 @@ server {
 {% if (route.hostname == 'online.honeyschool.ru' and image_upload_routes_prod_enabled | default(true) | bool) or (route.hostname == 'dev.online.honeyschool.ru' and image_upload_routes_dev_enabled | default(true) | bool) %}
 {{ image_upload_locations(route, 'https') }}
 {% endif %}
+    # Hand-typed lesson codes travel in the path; keep them out of the edge access log.
+    location ^~ /l/ {
+        access_log off;
+{{ proxy_to_origin(route, 'https') }}
+    }
+
     location / {
 {{ proxy_to_origin(route, 'https') }}
     }

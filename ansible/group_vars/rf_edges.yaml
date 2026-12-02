@@ -83,6 +83,9 @@ rf_edge_development_routes:
     environment: dev
     kind: keycloak
     realm: playsay
+    # Isolated anonymous lesson-guest realm; production is added with its own promotion.
+    extra_realms:
+      - playsay-lesson-guest
     logs_ingest_proxy: true
 
 honey_school_edge_logs_enabled: true
