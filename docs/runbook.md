@@ -551,9 +551,35 @@ An ordinary numeric platform release ends in `.00`: it must contain current `ori
 
 After every affected module succeeds, the release finalizer verifies the corresponding release source and develop-integration rule, source HEAD, affected `build.commit` and digests, unchanged image/build metadata for unaffected charts, every prod `targetRevision`, and rendered `repository@sha256` references. A clean finalizer agent registers only the allowlisted dependency repositories declared by production charts (currently Bitnami for Keycloak) before `helm dependency build`; any unknown remote repository fails closed and must be reviewed before it is added. Only then does the finalizer change the manifest to `status: ready`; any failure leaves `building`. Jenkins has no production kubeconfig and cannot sync the prod cluster. An operator may promote only a reviewed numeric infra branch whose ready manifest still matches the platform branch HEAD, then performs the database migration approval, switches/syncs prod ArgoCD, runs production smoke, and only after success updates `argocd-apps/prod/current-release.txt` on `develop`. Never deploy prod directly from `main`, `develop`, a free-form release name or `hotfix/*`; publish a hotfix through a new numeric release branch.
 
-Database migration approval is state-based, not Git-diff-based. From an exact checkout of the numeric platform release, expose the `playsay-prod` guest's `kubectl` as a local executable and run `scripts/ci/check-production-schema-convergence.sh release/NN.NNN.NN`. The checker reads `scripts/ci/production-database-workloads.json`, runs each enabled workload's exact candidate changelog in a bounded status-only Job, and fails closed on an invalid release ref, disallowed Secret, checksum error, pending changeset, Job failure, or non-empty final status. Unchanged application code or image digest never permits this check to be skipped.
+Database migration approval is state-based, not Git-diff-based. From an exact checkout of the numeric platform release, expose the `playsay-prod` guest's `kubectl` as a local executable and run `scripts/ci/check-production-schema-convergence.sh release/NN.NNN.NN`. The checker reads `scripts/ci/production-database-workloads.json`, runs each enabled workload's exact candidate changelog in a bounded status-only Job, and fails closed on an invalid release ref, disallowed Secret, checksum error, pending changeset, Job failure, or non-empty final status. Unchanged application code or image digest never permits this check to be skipped. The checker runs at most `PLAYSAY_SCHEMA_CHECK_PARALLELISM` workloads at once (default 4, allowed 1–7; `1` restores the former one-by-one order). It prints each workload's log in manifest order, starts nothing new after the first failure, lists the failed and the not-checked workloads, and on `INT`/`TERM` stops its launchers so each removes only its own Job and ConfigMap. Any failed, interrupted or unchecked workload blocks promotion exactly as before.
 
 When an approved workload has a reviewed pending set, first create and verify a restorable database backup, record only its protected path and checksum, then run `PLAYSAY_PRODUCTION_MIGRATION_CONFIRM=APPLY:release/NN.NNN.NN:<module> scripts/ci/run-production-liquibase-job.sh update <module> <changelog-dir> <approved-db-secret> release/NN.NNN.NN <expected-pending-file>`. The expected file contains one exact `id::author::path` identity per line. The launcher must report an exact pre-update match and zero pending changes afterward; it cleans only its own Job/ConfigMap and never prints or decodes Secret values. Re-run the all-workload convergence checker before ArgoCD promotion. Schema rollback is forward-only by default; database restore is a separate destructive recovery decision made from the verified pre-change backup.
+
+#### Scripted production promotion (primary path)
+
+The `speed-up-production-delivery` change adds `scripts/promote-production-release.py` as the primary promotion path. It does not widen authority: each promotion still needs explicit owner authorization, and the manual steps above remain the fallback. Run it from an infra checkout of the reviewed numeric release, with an exact platform checkout available for the schema check:
+
+```sh
+python3 -I scripts/promote-production-release.py --check release/NN.NNN.NN --platform-repo <platform-checkout>
+PLAYSAY_PRODUCTION_PROMOTION_CONFIRM=PROMOTE:release/NN.NNN.NN \
+  python3 -I scripts/promote-production-release.py --apply release/NN.NNN.NN \
+    --platform-repo <platform-checkout> --marker <served-asset-marker> --report <protected-report.json>
+```
+
+`--check` is read-only. It verifies that the candidate is `ready`, that `platformCommit` equals the platform release HEAD, that `baseRelease` equals `current-release.txt` on infra `develop`, that `playsay-prod-root` targets the current release and that the affected digests are present; it then prints the plan.
+
+`--apply` stops at the first failed step and never runs a later changing step:
+1. lesson-safe activity gate (two guest-reader observations 10 s apart, all counters zero, observation no older than 30 s, no lesson window in the next hour; stale `IN_PROGRESS` lessons without an open window are ignored);
+2. `backup-prod-databases.sh` and `verify-prod-backup-restore.sh`;
+3. the parallel schema convergence check from a temporary worktree at the exact platform release HEAD;
+4. activity gate, switch of `playsay-prod-root` to the release and its sync;
+5. sync of affected server applications, activity gate, then affected clients (`web-app`, `keyboard-app`) in parallel;
+6. digest, pod readiness and restart verification for every affected application;
+7. `scripts/smoke-production-origins.py` on both application and both key origins.
+
+If activity appears between groups, the script stops and names the applications already on the new release. Server changes are backward compatible ("server before client"), so the operator decides whether to continue in the next safe window or roll back. The JSON report contains step names and durations only; attach it to the release evidence. The script never edits `current-release.txt`; update it on `develop` only after acceptance, as before.
+
+The smoke can also run on its own (`python3 -I scripts/smoke-production-origins.py [--marker TEXT]`). It checks page status, API health, anonymous 401 on protected routes and the collaboration socket, the same entry bundle on both application origins and, with `--marker`, the marker in any served asset reached from the page. It stores no response bodies. A passing smoke does not prove signed-in flows, collaboration, TURN or media; record those separately as verified or unverified.
 
 `playsay-infra` is the desired-state source, not a requirement for one managed server to control another. AX41, its guests and the Selectel RF edge do not receive SSH authority over each other. The Selectel Ansible playbook is run agentlessly over SSH from a trusted control node; currently that node is the maintainer workstation with the ignored inventory/private-key path. Jenkins, `playsay-dev` and `playsay-prod` do not hold the Selectel private key. A future dedicated operations runner is allowed only as a separately approved control plane with equivalent release-branch and credential boundaries.
 
