@@ -6,7 +6,9 @@
 # guest can sign in only through a one-time assertion issued by registration-service after the
 # gateway admitted the guest. Secrets come from environment-local Kubernetes secrets and are never
 # printed or passed on a command line of a child process.
-set -euo pipefail
+set -Eeuo pipefail
+# Report where a step failed without printing request data, tokens or secrets.
+trap 'echo "configure-keycloak-lesson-guest: failed in ${FUNCNAME[0]:-main} at line $LINENO" >&2' ERR
 
 KEYCLOAK_URL="${KEYCLOAK_URL:-http://127.0.0.1:32084/keycloak}"
 KEYCLOAK_NAMESPACE="${KEYCLOAK_NAMESPACE:-keycloak}"
