@@ -41,6 +41,15 @@ registrationService:
     allowedCallbackOrigins: https://online.honey.school,https://online.honeyschool.ru
     existingSecret: playsay-lesson-access
     providerTokenKey: provider-token
+  # Anonymous lesson guests; an empty issuer leaves guest provisioning unconfigured.
+  lessonGuest:
+    realm: playsay-lesson-guest
+    clientId: playsay-lesson-guest
+    issuer: ""
+    adminClientId: playsay-guest-admin
+    existingSecret: playsay-lesson-guest
+    adminClientSecretKey: admin-client-secret
+    providerTokenKey: provider-token
   tokenTtlHours: "24"
   resendCooldownSeconds: "300"
   rateLimit:

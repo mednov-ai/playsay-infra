@@ -48,6 +48,14 @@ spec:
               value: {{ .Values.auth.issuerUri | quote }}
             - name: PLAYSAY_AUTH_JWK_SET_URI
               value: {{ .Values.auth.jwkSetUri | quote }}
+            {{- if .Values.lessonGuest.issuerUri }}
+            - name: PLAYSAY_LESSON_GUEST_ISSUER_URI
+              value: {{ .Values.lessonGuest.issuerUri | quote }}
+            - name: PLAYSAY_LESSON_GUEST_JWK_SET_URI
+              value: {{ required "lessonGuest.jwkSetUri is required with lessonGuest.issuerUri" .Values.lessonGuest.jwkSetUri | quote }}
+            - name: PLAYSAY_LESSON_GUEST_CLIENT_ID
+              value: {{ .Values.lessonGuest.clientId | quote }}
+            {{- end }}
             - name: PLAYSAY_WHITEBOARD_ENABLED
               value: {{ .Values.whiteboard.enabled | quote }}
             - name: PLAYSAY_LESSON_ACCESS_ENABLED

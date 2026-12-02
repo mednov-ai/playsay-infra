@@ -28,6 +28,9 @@ auth:
   jwkSetUri: http://keycloak.keycloak.svc.cluster.local/keycloak/realms/playsay/protocol/openid-connect/certs
 whiteboard:
   enabled: true
+lessonGuest:
+  issuerUri: https://dev.ops.honey.school/keycloak/realms/playsay-lesson-guest
+  jwkSetUri: http://keycloak.keycloak.svc.cluster.local/keycloak/realms/playsay-lesson-guest/protocol/openid-connect/certs
 lessonAccess:
   enabled: true
   oidcCallback: https://dev.online.honey.school/auth/callback
