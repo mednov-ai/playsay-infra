@@ -37,8 +37,8 @@
         </hudson.model.StringParameterDefinition>
         <hudson.model.StringParameterDefinition>
           <name>MAX_PARALLEL_MODULE_JOBS</name>
-          <description>Maximum downstream module jobs to run concurrently on dedicated CI; allowed range is 1..4.</description>
-          <defaultValue>4</defaultValue>
+          <description>Maximum downstream module jobs for DEV. Effective limit is 2. The gateway runs in its own batch.</description>
+          <defaultValue>2</defaultValue>
           <trim>true</trim>
         </hudson.model.StringParameterDefinition>
       </parameterDefinitions>

@@ -134,6 +134,7 @@
           def targetJob
           if (requestedBranch == 'develop') {
             targetJob = 'playsay-platform-dispatch-develop'
+            requestedParallelism = Math.min(requestedParallelism.toInteger(), 2).toString()
           } else if (requestedBranch ==~ /^release\/[0-9]+\.[0-9]+\.[0-9]+$/) {
             targetJob = 'playsay-platform-dispatch-release'
           } else {
