@@ -31,21 +31,38 @@ def verify(env, values, secrets=()):
         assert "value" not in env[name] and ref == {"name": "playsay-openai", "key": "api-key"}, name
 
 
+verify(environment("api-gateway", "dev"), {
+    "OPENAI_MATERIAL_DRAFT_MODEL": SOL, "OPENAI_MATERIAL_DRAFT_REASONING_EFFORT": "medium",
+    "OPENAI_ANSWER_SUGGESTION_MODEL": TERRA, "OPENAI_ANSWER_SUGGESTION_REASONING_EFFORT": "low",
+    "OPENAI_HTML_GAME_MODEL": TERRA, "OPENAI_HTML_GAME_REASONING_EFFORT": "low",
+    "OPENAI_IMAGE_MODEL": IMAGE, "PLAYSAY_LESSON_TRANSLATION_MODEL": "gpt-realtime-translate",
+}, ["OPENAI_API_KEY"])
+verify(environment("game-adapter-service", "dev"), {
+    "OPENAI_MODEL": SOL, "OPENAI_REASONING_EFFORT": "medium",
+    "OPENAI_MAX_OUTPUT_TOKENS": "8192",
+}, ["OPENAI_API_KEY"])
+verify(environment("vocabulary-service", "dev"), {
+    "PLAYSAY_VOCABULARY_OPENAI_MODEL": TERRA, "PLAYSAY_VOCABULARY_OPENAI_REASONING_EFFORT": "low",
+    "PLAYSAY_VOCABULARY_MEDIA_MODEL": IMAGE,
+}, ["PLAYSAY_VOCABULARY_OPENAI_API_KEY", "PLAYSAY_VOCABULARY_MEDIA_API_KEY"])
+
+prod_gateway = environment("api-gateway", "prod")
+verify(prod_gateway, {
+    "OPENAI_MODEL": "gpt-5.6-sol", "OPENAI_MATERIAL_DRAFT_REASONING_EFFORT": "high",
+    "OPENAI_ANSWER_SUGGESTION_REASONING_EFFORT": "low", "OPENAI_HTML_GAME_REASONING_EFFORT": "low",
+    "OPENAI_IMAGE_MODEL": "gpt-image-1-mini", "PLAYSAY_LESSON_TRANSLATION_MODEL": "gpt-realtime-translate",
+}, ["OPENAI_API_KEY"])
+for name in ("OPENAI_MATERIAL_DRAFT_MODEL", "OPENAI_ANSWER_SUGGESTION_MODEL", "OPENAI_HTML_GAME_MODEL"):
+    assert name not in prod_gateway, name
+prod_game = environment("game-adapter-service", "prod")
+verify(prod_game, {"OPENAI_MODEL": "gpt-5.6-sol", "OPENAI_REASONING_EFFORT": "medium"}, ["OPENAI_API_KEY"])
+assert "OPENAI_MAX_OUTPUT_TOKENS" not in prod_game
+verify(environment("vocabulary-service", "prod"), {
+    "PLAYSAY_VOCABULARY_OPENAI_MODEL": "gpt-5.6-sol", "PLAYSAY_VOCABULARY_OPENAI_REASONING_EFFORT": "low",
+    "PLAYSAY_VOCABULARY_MEDIA_MODEL": "gpt-image-1-mini",
+}, ["PLAYSAY_VOCABULARY_OPENAI_API_KEY", "PLAYSAY_VOCABULARY_MEDIA_API_KEY"])
+
 for target in ("dev", "prod"):
-    verify(environment("api-gateway", target), {
-        "OPENAI_MATERIAL_DRAFT_MODEL": SOL, "OPENAI_MATERIAL_DRAFT_REASONING_EFFORT": "medium",
-        "OPENAI_ANSWER_SUGGESTION_MODEL": TERRA, "OPENAI_ANSWER_SUGGESTION_REASONING_EFFORT": "low",
-        "OPENAI_HTML_GAME_MODEL": TERRA, "OPENAI_HTML_GAME_REASONING_EFFORT": "low",
-        "OPENAI_IMAGE_MODEL": IMAGE, "PLAYSAY_LESSON_TRANSLATION_MODEL": "gpt-realtime-translate",
-    }, ["OPENAI_API_KEY"])
-    verify(environment("game-adapter-service", target), {
-        "OPENAI_MODEL": SOL, "OPENAI_REASONING_EFFORT": "medium",
-        "OPENAI_MAX_OUTPUT_TOKENS": "8192" if target == "dev" else "120000",
-    }, ["OPENAI_API_KEY"])
-    verify(environment("vocabulary-service", target), {
-        "PLAYSAY_VOCABULARY_OPENAI_MODEL": TERRA, "PLAYSAY_VOCABULARY_OPENAI_REASONING_EFFORT": "low",
-        "PLAYSAY_VOCABULARY_MEDIA_MODEL": IMAGE,
-    }, ["PLAYSAY_VOCABULARY_OPENAI_API_KEY", "PLAYSAY_VOCABULARY_MEDIA_API_KEY"])
     verify(environment("worksheet-import-service", target), {
         "PLAYSAY_AI_OPENAI_MODEL": TERRA, "PLAYSAY_AI_WORKSHEET_REASONING": "low",
         "PLAYSAY_WORKSHEET_AI_REQUEST_TIMEOUT": "PT120S",
