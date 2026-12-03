@@ -85,6 +85,20 @@ spec:
                   key: {{ .Values.ai.openai.apiKeyKey | quote }}
             - name: OPENAI_MODEL
               value: {{ .Values.ai.openai.model | quote }}
+            {{- with .Values.ai.openai.models.materialDraft }}
+            - name: OPENAI_MATERIAL_DRAFT_MODEL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.ai.openai.models.answerSuggestion }}
+            - name: OPENAI_ANSWER_SUGGESTION_MODEL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.ai.openai.models.htmlGameMetadata }}
+            - name: OPENAI_HTML_GAME_MODEL
+              value: {{ . | quote }}
+            {{- end }}
+            - name: OPENAI_IMAGE_MODEL
+              value: {{ .Values.ai.openai.imageModel | quote }}
             - name: OPENAI_BASE_URL
               value: {{ .Values.ai.openai.baseUrl | quote }}
             - name: OPENAI_MATERIAL_DRAFT_REASONING_EFFORT

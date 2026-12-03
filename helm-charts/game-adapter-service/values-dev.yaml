@@ -12,5 +12,6 @@ build:
   commit: c8c1e867a2fc71944316179d451d485fb1b9ee90
   commitShort: c8c1e867a2fc
 adapter:
-  model: gpt-5.6-sol
+  model: gpt-6.2-sol
   reasoningEffort: medium
+  maxOutputTokens: 8192

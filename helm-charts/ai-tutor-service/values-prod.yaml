@@ -25,7 +25,8 @@ openai:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
-  realtimeModel: gpt-realtime-2.1
+  liveModel: gpt-live-1.1
+  assessmentModel: gpt-6-luna
 runtime:
   javaToolOptions: -Xms192m -Xmx384m -Djava.security.egd=file:/dev/urandom
 resources:

@@ -39,9 +39,14 @@ ai:
     existingSecret: playsay-openai
     apiKeyKey: api-key
     model: gpt-5.6-sol
+    models:
+      materialDraft: gpt-6.2-sol
+      answerSuggestion: gpt-6.1-terra
+      htmlGameMetadata: gpt-6.1-terra
+    imageModel: gpt-image-2.5-flare
     baseUrl: https://api.openai.com/v1
     reasoning:
-      materialDraft: high
+      materialDraft: medium
       answerSuggestion: low
       htmlGameMetadata: low
 database:

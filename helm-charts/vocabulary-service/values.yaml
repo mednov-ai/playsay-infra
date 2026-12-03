@@ -27,7 +27,7 @@ openai:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
-  model: gpt-5.6-sol
+  model: gpt-6.1-terra
   reasoningEffort: low
 userData:
   existingSecret: playsay-registration
@@ -46,7 +46,7 @@ media:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
-  model: gpt-image-1-mini
+  model: gpt-image-2.5-flare
   generationWorkerMs: "10000"
   regenerationLimitPerHour: "5"
   reconciliationMs: "60000"
