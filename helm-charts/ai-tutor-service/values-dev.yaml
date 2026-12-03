@@ -1,10 +1,10 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-ai-tutor-service
-  tag: "ai-tutor-codex-hotfix-ai-model-routing-84"
-  digest: sha256:c88e100aee5a9a5fc16dc2352f418a5003712dfdeb2fb5b6dd5309a7911b65fb
+  tag: "ai-tutor-dev-85"
+  digest: sha256:de6e59a5b1ce8cf0ea30a36e370e12a9411290733a4dfd7addbca3f1d4c5b7ef
 imagePullSecrets:
   - name: ghcr-pull-secret
-build: {name: ai-tutor-codex-hotfix-ai-model-routing-84, number: "84", branch: codex/hotfix-ai-model-routing, branchLabel: ai-tutor-codex-hotfix-ai-model-routing, commit: "b700194c9ceaf8b610164d5ceb723e3991a6ab75", commitShort: "b700194c9cea"}
+build: {name: ai-tutor-dev-85, number: "85", branch: develop, branchLabel: ai-tutor-dev, commit: "5bf6f45d5782af2241e054f568afc6e1ce9f6f81", commitShort: "5bf6f45d5782"}
 service: {type: ClusterIP}
 auth:
   issuerUri: https://dev.ops.honey.school/keycloak/realms/playsay
