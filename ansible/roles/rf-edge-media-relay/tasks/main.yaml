@@ -135,21 +135,13 @@
     group: turnserver
     mode: "0750"
 
-- name: Install coturn-readable copies of the independent certificate and key
-  ansible.builtin.copy:
-    src: "{{ item.source }}"
-    dest: "{{ rf_edge_media_relay_runtime_certificate_directory }}/{{ item.name }}"
-    remote_src: true
-    owner: root
-    group: turnserver
-    mode: "0640"
-  loop:
-    - source: "{{ rf_edge_media_relay_certificate_directory }}/fullchain.pem"
-      name: fullchain.pem
-    - source: "{{ rf_edge_media_relay_certificate_directory }}/privkey.pem"
-      name: privkey.pem
-  no_log: true
-  notify: restart coturn
+- name: Install the production TURN certificate lifecycle
+  ansible.builtin.import_tasks: certificate-activation.yaml
+
+- name: Stage the current pair for initial or existing production coturn
+  ansible.builtin.command: /usr/local/sbin/honey-school-activate-turn-certificate --queue
+  changed_when: false
+  when: not ansible_check_mode
 
 - name: Configure authenticated regional coturn
   ansible.builtin.template:
@@ -310,14 +302,6 @@
     group: root
     mode: "0644"
     content: "* * * * * root /usr/local/sbin/playsay-collect-nginx-signal-metrics\n"
-
-- name: Install non-disruptive relay certificate renewal hook
-  ansible.builtin.template:
-    src: certificate-renewal-hook.sh.j2
-    dest: /etc/letsencrypt/renewal-hooks/deploy/playsay-rf-edge-media-relay
-    owner: root
-    group: root
-    mode: "0755"
 
 - name: Extend UFW with the bounded TURN surface
   community.general.ufw:
