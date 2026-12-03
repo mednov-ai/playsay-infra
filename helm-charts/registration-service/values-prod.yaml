@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-registration-service
-  tag: registration-release-01.008.00-89
-  digest: sha256:e910394661b5310dae456199c79e44800f616796fe8458fb126bea6327bd70ef
+  tag: registration-release-01.008.04-97
+  digest: sha256:8cf35ddd43584732832484f43795fc7919248fd79a2978e9b195c553d21b1094
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: registration-release-01.008.00-89
-  number: '89'
-  branch: release/01.008.00
-  branchLabel: registration-release-01.008.00
-  commit: 7b1e5bfcbf4182c59d5801284136a24306fe5607
-  commitShort: 7b1e5bfcbf41
+  name: registration-release-01.008.04-97
+  number: '97'
+  branch: release/01.008.04
+  branchLabel: registration-release-01.008.04
+  commit: dacbe23b34c1659302331126239bb07b32f35a04
+  commitShort: dacbe23b34c1
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
@@ -26,6 +26,14 @@ registrationService:
   lessonAuth:
     issuer: https://ops.honey.school/keycloak/realms/playsay
     allowedCallbackOrigins: https://online.honey.school,https://online.honeyschool.ru
+  lessonGuest:
+    realm: playsay-lesson-guest
+    clientId: playsay-lesson-guest
+    issuer: https://ops.honey.school/keycloak/realms/playsay-lesson-guest
+    adminClientId: playsay-guest-admin
+    existingSecret: playsay-lesson-guest
+    adminClientSecretKey: admin-client-secret
+    providerTokenKey: provider-token
   publicBaseUrl: https://online.honeyschool.ru
   keycloak:
     baseUrl: http://keycloak.keycloak.svc.cluster.local/keycloak

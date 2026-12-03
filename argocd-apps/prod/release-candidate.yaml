@@ -1,17 +1,20 @@
 schemaVersion: 1
 status: ready
-releaseBranch: "release/01.008.01"
-baseRelease: "release/01.008.00"
-basePlatformCommit: "7b1e5bfcbf4182c59d5801284136a24306fe5607"
+releaseBranch: "release/01.008.04"
+baseRelease: "release/01.008.02"
+basePlatformCommit: "a29d4328c4aca3442712eee1dbbd2bb498f1f897"
 releaseKind: "hotfix"
-integratedDevCommit: "dbb0244f73e0fdf2eb63f63947c14cedcdad3863"
-baseInfraCommit: "2d3967e399679cfc64d129192aac164c45f798b9"
-platformCommit: "dbb0244f73e0fdf2eb63f63947c14cedcdad3863"
+integratedDevCommit: "dacbe23b34c1659302331126239bb07b32f35a04"
+baseInfraCommit: "c9d3712df44fcfba35b557f43a63b67549b6d90c"
+platformCommit: "dacbe23b34c1659302331126239bb07b32f35a04"
 affectedTargets:
+  - "api-gateway"
   - "web-app"
+  - "registration-service"
+  - "keycloak"
 validationSuites:
-  - "smoke-syntax"
+  - "ci-contracts"
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "135"
-updatedAt: "2026-11-29T11:39:26Z"
+  build: "144"
+updatedAt: "2026-12-02T19:09:40Z"

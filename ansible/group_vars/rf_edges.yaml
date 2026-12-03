@@ -51,6 +51,9 @@ rf_edge_production_routes:
     environment: prod
     kind: keycloak
     realm: playsay
+    # Isolated anonymous lesson-guest realm (hotfix 01.008.04).
+    extra_realms:
+      - playsay-lesson-guest
 
 
 rf_edge_development_routes:
@@ -83,7 +86,7 @@ rf_edge_development_routes:
     environment: dev
     kind: keycloak
     realm: playsay
-    # Isolated anonymous lesson-guest realm; production is added with its own promotion.
+    # Isolated anonymous lesson-guest realm.
     extra_realms:
       - playsay-lesson-guest
     logs_ingest_proxy: true
