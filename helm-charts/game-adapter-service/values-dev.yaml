@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-game-adapter-service
-  tag: "game-adapter-codex-ai-game-validation-59"
-  digest: "sha256:3bcd8ba68fbedc570936a2422eab5782b987bfa425f382d4defa30640fa2dcca"
+  tag: "game-adapter-dev-60"
+  digest: "sha256:03d6bb3e91c7e1aa8bcb8ee19d33446b1b836f0a2f140010595912bce79dc524"
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: game-adapter-codex-ai-game-validation-59
-  number: "59"
-  branch: codex/ai-game-validation
-  branchLabel: game-adapter-codex-ai-game-validation
-  commit: 5b4ae742aea851f0fa76182e1335aca9bf4bcf20
-  commitShort: 5b4ae742aea8
+  name: game-adapter-dev-60
+  number: "60"
+  branch: develop
+  branchLabel: game-adapter-dev
+  commit: 5bf6f45d5782af2241e054f568afc6e1ce9f6f81
+  commitShort: 5bf6f45d5782
 adapter:
   model: gpt-6.2-sol
   reasoningEffort: medium
