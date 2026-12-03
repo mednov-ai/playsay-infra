@@ -24,9 +24,10 @@ analysis:
   provider: stub
   existingSecret: playsay-openai
   apiKeyKey: api-key
-  model: gpt-5.6-sol
-  reasoningEffort: medium
-  requestTimeout: PT75S
+  model: gpt-6.1-terra
+  reasoningEffort: low
+  requestTimeout: PT120S
+  maxRequestsPerDay: 0
   concurrency: "2"
   retries: "3"
   confidenceThreshold: "0.75"

@@ -9,6 +9,9 @@ storage:
   endpoint: http://minio.storage.svc.cluster.local:9000
 analysis:
   provider: stub
+  model: gpt-6.1-terra
+  reasoningEffort: low
+  requestTimeout: PT120S
 image:
   tag: worksheet-import-release-01.008.00-52
   digest: sha256:e19d9c6dbeb2e2a214957d622b7454d3adc8829993dd6c453aae7a2f026cb008

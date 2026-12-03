@@ -18,12 +18,10 @@ stub_render="$task_tmp/stub.yaml"
 openai_render="$task_tmp/openai.yaml"
 
 helm lint "$chart_dir" -f "$prod_values" >/dev/null
-helm template worksheet-import "$chart_dir" -f "$prod_values" > "$stub_render"
+helm template worksheet-import "$chart_dir" -f "$prod_values" --set analysis.provider=stub > "$stub_render"
 helm template worksheet-import "$chart_dir" -f "$prod_values" \
   --set analysis.provider=openai \
-  --set analysis.model=gpt-5.6-sol \
-  --set analysis.reasoningEffort=low \
-  --set analysis.requestTimeout=PT120S > "$openai_render"
+  --set analysis.maxRequestsPerDay=8 > "$openai_render"
 
 env_value() {
   rendered="$1"
@@ -48,9 +46,11 @@ if yq -e 'select(.kind == "Deployment") | .spec.template.spec.containers[0].env[
 fi
 
 assert_equal openai "$(env_value "$openai_render" PLAYSAY_WORKSHEET_AI_PROVIDER)" "OpenAI provider"
-assert_equal gpt-5.6-sol "$(env_value "$openai_render" PLAYSAY_AI_OPENAI_MODEL)" "OpenAI model"
+assert_equal gpt-6.1-terra "$(env_value "$openai_render" PLAYSAY_AI_OPENAI_MODEL)" "OpenAI model"
 assert_equal low "$(env_value "$openai_render" PLAYSAY_AI_WORKSHEET_REASONING)" "worksheet reasoning effort"
 assert_equal PT120S "$(env_value "$openai_render" PLAYSAY_WORKSHEET_AI_REQUEST_TIMEOUT)" "worksheet request timeout"
+
+assert_equal 8 "$(env_value "$openai_render" PLAYSAY_WORKSHEET_AI_MAX_REQUESTS_PER_DAY)" "worksheet attempt budget"
 
 secret_name="$(yq -r 'select(.kind == "Deployment") | .spec.template.spec.containers[0].env[] | select(.name == "PLAYSAY_AI_OPENAI_API_KEY") | .valueFrom.secretKeyRef.name' "$openai_render")"
 secret_key="$(yq -r 'select(.kind == "Deployment") | .spec.template.spec.containers[0].env[] | select(.name == "PLAYSAY_AI_OPENAI_API_KEY") | .valueFrom.secretKeyRef.key' "$openai_render")"
