@@ -9,6 +9,11 @@ unexpected="$(ss -H -lntu | awk '
     local_only=($5 ~ /^127\./ || $5 ~ /^\[?::1\]?:/)
     relay_range=(port >= {{ rf_edge_media_relay_min_port }} && port <= {{ rf_edge_media_relay_max_port }})
     allowed=(port == 22 || port == 80 || port == 443 || port == {{ rf_edge_media_relay_listening_port }} || port == {{ rf_edge_media_relay_tls_port }} || relay_range)
+{% if rf_edge_dev_media_relay_listening_port is defined %}
+    # The isolated dev TURN shares this host; accept only its declared listeners and relay range.
+    dev_relay_range=(port >= {{ rf_edge_dev_media_relay_min_port }} && port <= {{ rf_edge_dev_media_relay_max_port }})
+    allowed=(allowed || port == {{ rf_edge_dev_media_relay_listening_port }} || port == {{ rf_edge_dev_media_relay_tls_port }} || dev_relay_range)
+{% endif %}
     if (!local_only && !allowed) print $1, $5
   }
 ')"
