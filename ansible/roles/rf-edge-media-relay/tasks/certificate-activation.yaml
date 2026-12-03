@@ -1,0 +1,74 @@
+---
+- name: Require the production RF edge for TURN certificate activation
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'playsay-selectel-rf-edge'
+      - ansible_host == '94.102.89.213'
+
+- name: Create protected persistent TURN activation state
+  ansible.builtin.file:
+    path: /var/lib/honeyschool/coturn-certificate
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Install the production TURN certificate activator
+  ansible.builtin.copy:
+    src: activate-turn-certificate.py
+    dest: /usr/local/sbin/honey-school-activate-turn-certificate
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Install the production certificate renewal hook
+  ansible.builtin.template:
+    src: certificate-renewal-hook.sh.j2
+    dest: /etc/letsencrypt/renewal-hooks/deploy/playsay-rf-edge-media-relay
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Install the production TURN certificate check
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/honey-school-turn-certificate.service
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Activate a renewed Honey School production TURN certificate when idle
+      After=network-online.target coturn.service
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/honey-school-activate-turn-certificate
+      UMask=0077
+      TimeoutStartSec=45s
+
+- name: Install the production TURN certificate timer
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/honey-school-turn-certificate.timer
+    mode: '0644'
+    content: |
+      [Unit]
+      Description=Check pending production TURN certificates each minute
+
+      [Timer]
+      OnCalendar=*-*-* *:*:00
+      AccuracySec=1s
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+
+- name: Inspect timer presence for first-install check mode
+  ansible.builtin.stat:
+    path: /etc/systemd/system/honey-school-turn-certificate.timer
+  register: prod_turn_certificate_timer
+
+- name: Enable the production TURN certificate timer
+  ansible.builtin.systemd_service:
+    name: honey-school-turn-certificate.timer
+    daemon_reload: true
+    state: started
+    enabled: true
+  when: not ansible_check_mode or prod_turn_certificate_timer.stat.exists

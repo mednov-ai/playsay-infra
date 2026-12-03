@@ -1,13 +1,14 @@
 #!/bin/sh
 set -eu
 usage() {
-  echo "Usage: $0 --syntax|--check|--apply --inventory PATH --owner ax41|selectel" >&2
+  echo "Usage: $0 --syntax|--check|--apply --inventory PATH --owner ax41|selectel [--turn-only]" >&2
   exit 2
 }
-mode= inventory= owner=
+mode= inventory= owner= turn_only=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --syntax|--check|--apply) [ -z "$mode" ] || usage; mode=$1; shift ;;
+    --turn-only) turn_only=true; shift ;;
     --inventory) [ "$#" -ge 2 ] || usage; inventory=$2; shift 2 ;;
     --owner) [ "$#" -ge 2 ] || usage; owner=$2; shift 2 ;;
     *) usage ;;
@@ -19,8 +20,13 @@ repo_root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 cd "$repo_root"
 export ANSIBLE_CONFIG="$repo_root/ansible/ansible.cfg"
 playbook="$repo_root/ansible/playbooks/certificate-lifecycle.yaml"
+set --
+if [ "$turn_only" = true ]; then
+  [ "$owner" = selectel ] || usage
+  set -- --tags prod-turn-certificate
+fi
 if [ "$mode" = --syntax ]; then
-  exec ansible-playbook -i localhost, "$playbook" --syntax-check
+  exec ansible-playbook -i localhost, "$playbook" --syntax-check "$@"
 fi
 [ -n "$inventory" ] && [ -f "$inventory" ] || usage
 branch=$(git symbolic-ref --quiet --short HEAD || true)
@@ -36,6 +42,6 @@ if [ "$mode" = --apply ]; then
   [ "${PLAYSAY_CERTIFICATES_APPROVED_RELEASE:-}" = "$branch" ] || {
     echo "Explicit certificate lifecycle release approval required." >&2; exit 2;
   }
-  exec ansible-playbook -i "$inventory" "$playbook" --limit "$host_group"
+  exec ansible-playbook -i "$inventory" "$playbook" --limit "$host_group" "$@"
 fi
-exec ansible-playbook -i "$inventory" "$playbook" --limit "$host_group" --check --diff
+exec ansible-playbook -i "$inventory" "$playbook" --limit "$host_group" --check --diff "$@"

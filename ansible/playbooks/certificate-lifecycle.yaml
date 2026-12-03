@@ -18,3 +18,9 @@
     certificate_metrics_url: https://ops.honey.school/victoria-metrics/api/v1/import/prometheus
   roles:
     - honey-school-certificate-lifecycle
+  tasks:
+    - name: Manage the production TURN certificate activation on Selectel
+      ansible.builtin.import_role:
+        name: rf-edge-media-relay
+        tasks_from: certificate-activation.yaml
+      tags: [prod-turn-certificate]

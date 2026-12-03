@@ -681,7 +681,7 @@ The bundle contains only aggregate probe phases, nginx outcomes, allowlisted Liv
 
 The Russian classroom TURN contour runs on the existing Selectel RF edge; no paid VM, resize, disk, address, or provider resource is added. The bounded contract is [`rf-edge-media-relay.md`](rf-edge-media-relay.md). LiveKit remains on AX41. coturn has configuration, secret, `turn.honeyschool.ru` certificate/key, listeners, quotas, service limits, and metrics independent from nginx, but both services deliberately share the 1-vCPU/2-GiB host and kernel.
 
-Use only the established ignored `ansible/inventories/rf-edge/hosts.yaml`, `ansible/playbooks/rf-edge.yaml`, and numeric-release wrapper shown above. The playbook accepts only the established inventory identity `playsay-selectel-rf-edge`, then applies `rf-edge-proxy` followed by `rf-edge-media-relay`. Before check/apply, point `turn.honeyschool.ru` at the established edge, issue its independent certificate, and deliver the same independently generated 64-character lowercase hex secret to `/etc/playsay/rf-edge-media-relay-auth-secret` and the protected production api-gateway Secret without printing it. The role keeps the ACME archive root-only and installs `root:turnserver 0640` runtime certificate/key copies below `/etc/coturn/certificates`; renewal refreshes those copies and queues a zero-allocation coturn reload without touching nginx. Review check mode during a zero-active-lesson window because a pending coturn change may require restart; nginx must never be restarted as part of relay rollback.
+Use only the established ignored `ansible/inventories/rf-edge/hosts.yaml`, `ansible/playbooks/rf-edge.yaml`, and numeric-release wrapper shown above. The playbook accepts only the established inventory identity `playsay-selectel-rf-edge`, then applies `rf-edge-proxy` followed by `rf-edge-media-relay`. Before check/apply, point `turn.honeyschool.ru` at the established edge, issue its independent certificate, and deliver the same independently generated 64-character lowercase hex secret to `/etc/playsay/rf-edge-media-relay-auth-secret` and the protected production api-gateway Secret without printing it. The role keeps the ACME archive root-only and installs `root:turnserver 0640` runtime certificate/key copies below `/etc/coturn/certificates`; renewal refreshes those copies and queues a production TURN certificate reload for the next idle check. See [Selectel production TURN certificate activation](#selectel-production-turn-certificate-activation). Review check mode during a zero-active-lesson window because a pending coturn change may require restart; nginx must never be restarted as part of relay rollback.
 
 Run repository syntax from any branch, then check and apply only from the clean pushed numeric release as described above. Immediately rerun check after apply and require `changed=0`; any second-pass change blocks canary enablement. The live allocation validator reads the REST secret inside its root-only process, passes only five-minute derived credentials to `turnutils_uclient`, suppresses raw probe output, and prints sanitized PASS labels:
 
@@ -712,7 +712,7 @@ Monitor the complete 45-minute lesson and stabilization interval through an SSH 
 
 Run `scripts/collect-production-media-window.sh` on the production guest against `http://127.0.0.1:32085/victoria-metrics`, passing the exact UTC start/end as epoch seconds. It returns only aggregate CSV values for joins/continuity, RTT, jitter, loss, NACK, restarts, UDP errors, core targets, RF blackbox probes, and collaboration health. The current production metrics do not expose chat-WebSocket reconnect count, so the collector emits `not_available`; record the browser observation separately and do not infer zero. Correlate that CSV with the RF-edge collector by the same timestamps, never by participant or room labels.
 
-Rollback sets only `livekit.regionalRelay.mediaMode=off` through the reviewed production GitOps path, affecting new room-token media responses while preserving healthy `signalingMode=rf-two-hop`. Do not terminate active allocations, restart nginx or LiveKit, mutate lesson/collaboration data, alter DNS, or touch a legacy host. After allocations reach zero, coturn alone may be stopped; verify nginx and the `.ru` web/API/WebSocket signaling paths remain healthy. Certificate renewal only writes `/run/playsay-rf-edge-media-relay-certificate-reload-required`; consume it after zero allocations, then repeat TLS allocation. Sustained media routing requires authenticated continuous monitoring. A dedicated/second relay, resize, wider range, or more concurrency requires a separate reviewed provider-state/capacity change.
+Rollback sets only `livekit.regionalRelay.mediaMode=off` through the reviewed production GitOps path, affecting new room-token media responses while preserving healthy `signalingMode=rf-two-hop`. Do not terminate active allocations, restart nginx or LiveKit, mutate lesson/collaboration data, alter DNS, or touch a legacy host. After allocations reach zero, coturn alone may be stopped; verify nginx and the `.ru` web/API/WebSocket signaling paths remain healthy. The certificate activation timer consumes the production pending marker after verified idle activation and TLS fingerprint confirmation. Sustained media routing requires authenticated continuous monitoring. A dedicated/second relay, resize, wider range, or more concurrency requires a separate reviewed provider-state/capacity change.
 
 #### Lesson admission and expired media-credential recovery
 
@@ -3444,11 +3444,46 @@ verification cannot substitute for these checks.
 nginx activation uses the existing validated graceful reload hooks. After a real renewal,
 the observer checks the served fingerprint and validates/gracefully reloads nginx only
 if the hooks have not already activated it; failed activation is reported explicitly. A served mismatch
-for 15 minutes is critical. Production/DEV TURN renewal keeps the existing marker and
-zero-allocation activation procedure. Monitor both marker age and the still-served
+for 15 minutes is critical. Production TURN uses the idle activation timer below. DEV retains its separate
+pending marker and zero-allocation activation procedure. Monitor both marker age and the still-served
 chain; never restart active allocations to clear an alert. Marker pending for an hour
 warns; an invalid or at-most-14-day served TURN certificate remains critical even when
 its disk replacement is valid.
+
+### Selectel production TURN certificate activation
+
+The Certbot deploy hook for `turn.honeyschool.ru` and the minute timer share
+`/usr/local/sbin/honey-school-activate-turn-certificate` and an exclusive lock
+in `/var/lib/honeyschool/coturn-certificate`. The worker records a pending
+generation, checks the trusted chain, name, lifetime and matching key, and
+publishes both runtime files by exchanging protected directories. Existing
+Certbot archives remain on Selectel. The timer catches a missing hook call and
+recovers existing pending work on installation or after reboot.
+
+Each minute `honey-school-turn-certificate.timer` starts the oneshot service.
+When a replacement is needed, the worker validates the production unit, its
+configured listener/relay ports, kernel sockets and control queues. Activity or
+missing evidence defers activation. An idle worker sends SIGUSR2 to the verified
+coturn main process through a pidfd. A fresh trusted SNI handshake on TCP 5349
+must return the expected leaf fingerprint before the persistent request and
+legacy monitoring marker are cleared. A retry after a successful signal can
+verify the certificate without signalling again. Check failures remain visible
+in the service journal and pending/mismatch certificate metrics.
+
+Deliver from the reviewed numeric infra release with the existing
+`scripts/apply-certificate-lifecycle-release.sh` wrapper. Add
+`--turn-only --owner selectel` to its check, approved apply and repeat check
+commands. The tag installs the hook, helper and timer for the production relay.
+Before installation verify the production peer fingerprint against the Certbot
+and runtime files and retain a root-only backup of the existing hook, units and
+certificate material on Selectel. Check `systemctl list-timers honey-school-turn-certificate.timer`,
+`systemctl show honey-school-turn-certificate.service -p Result` and
+`journalctl -u honey-school-turn-certificate.service`. Verify the public
+certificate from outside Selectel and repeat the focused authorized TURN/TLS
+allocation/data check in a quiet window. Normal delivery does not rotate a
+working certificate or restart coturn. Roll back through the scoped Ansible
+owner by disabling the new timer and restoring the previous hook. Preserve
+the current certificate pair and any pending request for manual activation.
 
 ### Alerts and acceptance
 
