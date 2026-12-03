@@ -25,6 +25,10 @@ openai:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
+  minorAudioPolicyRevision: ""
+  minorSafetyEvalRevision: ""
+  minorZdrApprovalRevision: ""
+  minorZdrBelowAge: 18
   liveModel: gpt-live-1.1
   assessmentModel: gpt-6-luna
 runtime:

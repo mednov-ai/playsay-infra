@@ -58,8 +58,10 @@ spec:
               value: {{ .Values.adapter.model | quote }}
             - name: OPENAI_BASE_URL
               value: {{ .Values.adapter.baseUrl | quote }}
+            {{- with .Values.adapter.maxOutputTokens }}
             - name: OPENAI_MAX_OUTPUT_TOKENS
-              value: {{ .Values.adapter.maxOutputTokens | quote }}
+              value: {{ . | quote }}
+            {{- end }}
             - name: OPENAI_REASONING_EFFORT
               value: {{ .Values.adapter.reasoningEffort | quote }}
             - name: CHROMIUM_EXECUTABLE_PATH

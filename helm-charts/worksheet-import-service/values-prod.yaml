@@ -9,6 +9,7 @@ storage:
   endpoint: http://minio.storage.svc.cluster.local:9000
 analysis:
   provider: stub
+  maxRequestsPerDay: 32
   model: gpt-6.1-terra
   reasoningEffort: low
   requestTimeout: PT120S

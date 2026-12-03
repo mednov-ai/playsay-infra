@@ -39,14 +39,10 @@ ai:
     existingSecret: playsay-openai
     apiKeyKey: api-key
     model: gpt-5.6-sol
-    models:
-      materialDraft: gpt-6.2-sol
-      answerSuggestion: gpt-6.1-terra
-      htmlGameMetadata: gpt-6.1-terra
-    imageModel: gpt-image-2.5-flare
+    imageModel: gpt-image-1-mini
     baseUrl: https://api.openai.com/v1
     reasoning:
-      materialDraft: medium
+      materialDraft: high
       answerSuggestion: low
       htmlGameMetadata: low
 database:
@@ -95,7 +91,7 @@ mediaService:
   serviceTokenKey: service-token
   cacheRequestTimeoutSeconds: '660'
 worksheetImport:
-  enabled: 'true'
+  enabled: 'false'
   baseUrl: http://worksheet-import-service.playsay-prod.svc.cluster.local
 gameAdapterService:
   baseUrl: http://game-adapter-service.playsay-prod.svc.cluster.local
