@@ -34,6 +34,43 @@ lessonGuest:
 lessonAccess:
   enabled: true
   oidcCallback: https://dev.online.honey.school/auth/callback
+# DEV pilot of external material classification (owner decision 2026-12-09). Prices are list estimates for
+# gpt-6.2-sol (November 2026) and must be rechecked on the OpenAI pricing page when the model changes.
+materialCatalog:
+  enrichment:
+    enabled: true
+    externalEnabled: true
+    # The 20 study materials copied once from production on 2026-12-09 (design decision 18).
+    pilotMaterialIds:
+      - fe8f34d2-1a1a-4925-a9e2-28c201c17781
+      - fe534a25-07ba-4cc6-a31c-266977b72dcc
+      - cb1c57a9-20f6-42b9-8724-1818c362e3b6
+      - cf7e6d61-5b18-42f7-8904-c7e5b6f34b9d
+      - f54e7e01-f797-4969-9df5-22cb643a8afa
+      - c3735e73-7509-4eb3-b868-845f551fb586
+      - 08d222da-3f76-46dc-a8d9-c284743fcf67
+      - e7c0a1c6-f9a2-433e-8d70-213a6342623e
+      - 05f5046b-eb90-40d3-860d-95aaf50f1cc5
+      - c4a4b8da-91fb-4d8e-866d-b2b3cfaec328
+      - d2d81b83-cb4d-4331-b415-0d676f10da62
+      - 18786ad0-c2ca-4c00-9ef5-45f73259a2f1
+      - ff7943ef-cc56-4291-b800-a8ac112cb406
+      - 684ca58b-d5a2-4e35-a95e-8e96c11a85c8
+      - 1a444bab-3446-43d7-bb16-219e28310628
+      - ffe7a917-9f81-4c86-aa05-f0ecaddc0474
+      - e174f942-2791-48bc-a34d-a5c44fae53ba
+      - 30d3ee68-45e9-4281-a7a8-a7d9a8b66eec
+      - 5a47ce76-5948-4b47-8e81-394257c01f82
+      - 2cd85dd0-e6c0-4188-8c5d-76fa85ca19a4
+    maxCallsPerHour: 24
+    maxCallsPerDay: 96
+    batchSize: 4
+    model: gpt-6.2-sol
+    reasoningEffort: low
+    maxUsdPerDay: "5.00"
+    maxUsdPerMonth: "50.00"
+    inputUsdPerMillion: "2.00"
+    outputUsdPerMillion: "10.00"
 ai:
   openai:
     enabled: true

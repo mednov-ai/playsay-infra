@@ -36,6 +36,30 @@ spec:
             - name: http
               containerPort: {{ .Values.service.targetPort }}
           env:
+            - name: PLAYSAY_CATALOG_ENRICHMENT_ENABLED
+              value: {{ .Values.materialCatalog.enrichment.enabled | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_EXTERNAL_ENABLED
+              value: {{ .Values.materialCatalog.enrichment.externalEnabled | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_PILOT_MATERIAL_IDS
+              value: {{ join "," .Values.materialCatalog.enrichment.pilotMaterialIds | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_MAX_CALLS_PER_HOUR
+              value: {{ .Values.materialCatalog.enrichment.maxCallsPerHour | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_MAX_CALLS_PER_DAY
+              value: {{ .Values.materialCatalog.enrichment.maxCallsPerDay | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_BATCH_SIZE
+              value: {{ .Values.materialCatalog.enrichment.batchSize | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_MODEL
+              value: {{ .Values.materialCatalog.enrichment.model | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_REASONING_EFFORT
+              value: {{ .Values.materialCatalog.enrichment.reasoningEffort | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_MAX_USD_PER_DAY
+              value: {{ .Values.materialCatalog.enrichment.maxUsdPerDay | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_MAX_USD_PER_MONTH
+              value: {{ .Values.materialCatalog.enrichment.maxUsdPerMonth | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_INPUT_USD_PER_MILLION
+              value: {{ .Values.materialCatalog.enrichment.inputUsdPerMillion | quote }}
+            - name: PLAYSAY_CATALOG_ENRICHMENT_OUTPUT_USD_PER_MILLION
+              value: {{ .Values.materialCatalog.enrichment.outputUsdPerMillion | quote }}
             - name: PLAYSAY_GAMES_MAINTENANCE
               value: {{ .Values.games.maintenance | quote }}
             - name: PLAYSAY_GAMES_WRITES_ENABLED
