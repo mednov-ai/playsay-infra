@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-codex-unify-teacher-material-catalog-517"
-  digest: sha256:23af9b939db21a8d993a0b8a0a1e0d8fb85cb2ce69c4d55b7c0dfe9a9440d496
+  tag: "web-feature-external-activity-with-catalog-518"
+  digest: sha256:c2b486acc908bc03dd83449aa8dfd7311ec6e92eb7c3a0d9cb2a82544dbd4d9b
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-codex-unify-teacher-material-catalog-517
-  number: "517"
-  branch: codex/unify-teacher-material-catalog
-  branchLabel: web-codex-unify-teacher-material-catalog
-  commit: f5ff039019048d5efad9fe9a44e300899dfb9d9e
-  commitShort: "f5ff03901904"
+  name: web-feature-external-activity-with-catalog-518
+  number: "518"
+  branch: feature/external-activity-with-catalog
+  branchLabel: web-feature-external-activity-with-catalog
+  commit: 4b1a2b964dbde7fed46ff5764ae21db83f9a08aa
+  commitShort: "4b1a2b964dbd"
 service:
   type: NodePort
   nodePort: 32083
