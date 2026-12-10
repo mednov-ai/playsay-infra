@@ -1,21 +1,19 @@
 schemaVersion: 1
-status: ready
-releaseBranch: "release/01.008.08"
-baseRelease: "release/01.008.07"
-basePlatformCommit: "59131920109bdfc0ba8dbd28639bd816e77c08c6"
+status: building
+releaseBranch: "release/01.008.09"
+baseRelease: "release/01.008.08"
+basePlatformCommit: "f0044fe1aea1073bfd38a0bf46ab906b7c5afda4"
 releaseKind: "hotfix"
-integratedDevCommit: "f0044fe1aea1073bfd38a0bf46ab906b7c5afda4"
-baseInfraCommit: "b93dde6fa920531d62ffe259999efaa9587a52a8"
-platformCommit: "f0044fe1aea1073bfd38a0bf46ab906b7c5afda4"
+integratedDevCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
+baseInfraCommit: "e1a7c3cfddf617cb58c322a2039a22431a0e8651"
+platformCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
 affectedTargets:
-  - "api-gateway"
-  - "ai-tutor-service"
-  - "worksheet-import-service"
   - "web-app"
+  - "game-adapter-service"
+  - "collaboration-service"
+  - "keyboard-app"
 validationSuites:
-  - "ci-contracts"
-  - "smoke-syntax"
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "147"
-updatedAt: "2026-12-03T19:16:02Z"
+  build: "148"
+updatedAt: "2026-12-10T19:21:17Z"
