@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-api-gateway
-  tag: "api-dev-277"
-  digest: sha256:33f44fbef8cdaf5b5e15b4c05d091a69469e96685443c4682c001f7f21fa1e4e
+  tag: "api-codex-unify-teacher-material-catalog-285"
+  digest: sha256:f24ffefe349c099d2c329e494d22246c6d1286ac1802af88b4936eb5d45c4701
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: api-dev-277
-  number: "277"
-  branch: develop
-  branchLabel: api-dev
-  commit: b700194c9ceaf8b610164d5ceb723e3991a6ab75
-  commitShort: "b700194c9cea"
+  name: api-codex-unify-teacher-material-catalog-285
+  number: "285"
+  branch: codex/unify-teacher-material-catalog
+  branchLabel: api-codex-unify-teacher-material-catalog
+  commit: 9e1af88780d9581d828659fb2147f5483c6d13c4
+  commitShort: "9e1af88780d9"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
