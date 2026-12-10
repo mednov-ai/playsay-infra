@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-feature-external-activity-with-catalog-520"
-  digest: sha256:1fd4888b985033b17f1f5987bc1d7c8c72c7deddd6853c5fe183200c4bbb728b
+  tag: "web-feature-external-activity-with-catalog-521"
+  digest: sha256:3a2c35cbdee089e3b0343a05dc6762e78309034e8cd462965712e11f31b72b20
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-feature-external-activity-with-catalog-520
-  number: "520"
+  name: web-feature-external-activity-with-catalog-521
+  number: "521"
   branch: feature/external-activity-with-catalog
   branchLabel: web-feature-external-activity-with-catalog
-  commit: 7bf8c9eb0c5e428bd71ee7b389ca285fee27bd21
-  commitShort: "7bf8c9eb0c5e"
+  commit: 88c2378550c863348fb6e6c754e759ba923775e6
+  commitShort: "88c2378550c8"
 service:
   type: NodePort
   nodePort: 32083
