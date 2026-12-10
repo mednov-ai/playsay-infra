@@ -1,19 +1,16 @@
 schemaVersion: 1
-status: ready
-releaseBranch: "release/01.008.09"
-baseRelease: "release/01.008.08"
-basePlatformCommit: "f0044fe1aea1073bfd38a0bf46ab906b7c5afda4"
+status: building
+releaseBranch: "release/01.008.10"
+baseRelease: "release/01.008.09"
+basePlatformCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
 releaseKind: "hotfix"
-integratedDevCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
-baseInfraCommit: "e1a7c3cfddf617cb58c322a2039a22431a0e8651"
-platformCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
+integratedDevCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
+baseInfraCommit: "b0794f1767fef6b50dcfb72dae971e3364834b84"
+platformCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
 affectedTargets:
   - "web-app"
-  - "game-adapter-service"
-  - "collaboration-service"
-  - "keyboard-app"
 validationSuites:
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "148"
-updatedAt: "2026-12-10T19:41:31Z"
+  build: "149"
+updatedAt: "2026-12-10T23:40:13Z"
