@@ -308,6 +308,10 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Shared external activities — 2026-12-10
+
+Release `01.008.09` updates the web and collaboration images for shared external activities and reconnects lesson documents after an API outage. The game adapter and keyboard frontend were rebuilt from unchanged source. The material catalog is not included. Teachers need extension `0.1.11`. The live lesson check on both production origins is pending. See the [production verification and rollback](../migrations/ax41/evidence/20261210-release-01.008.09-external-activities.md).
+
 ### Classroom image fit and inline lesson vocabulary — 2026-12-02
 
 Release `01.008.02` updates the api-gateway, vocabulary-service, web and keyboard images:
