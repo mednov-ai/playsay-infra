@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-collaboration-service
-  tag: "collab-feature-external-activity-with-catalog-85"
-  digest: sha256:b3d3cabd5a0e75778488f9dcdb8ecb2fa6585f1405e943b21afbca4c77f0f37e
+  tag: "collab-dev-86"
+  digest: sha256:b8e0116e9537e1e2f9e1004befed1e8c5d42d04e4a51ab259a9d65f2fa9c9f29
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: collab-feature-external-activity-with-catalog-85
-  number: "85"
-  branch: feature/external-activity-with-catalog
-  branchLabel: collab-feature-external-activity-with-catalog
-  commit: b5c0d4a2f3693ad40c52f375683c5ab8fc9ffb98
-  commitShort: "b5c0d4a2f369"
+  name: collab-dev-86
+  number: "86"
+  branch: develop
+  branchLabel: collab-dev
+  commit: 991e18bf7c586f5f4962e6a65464a103bc136e70
+  commitShort: "991e18bf7c58"
 service:
   type: NodePort
   nodePort: 32086
