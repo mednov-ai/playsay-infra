@@ -25,6 +25,8 @@ controller:
       keyName: webhook-token
     - name: playsay-jenkins-credentials
       keyName: dev-kubeconfig-b64
+    - name: playsay-jenkins-credentials
+      keyName: nvd-api-key
   JCasC:
     defaultConfig: true
     overwriteConfiguration: true
