@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-codex-ai-voice-smoke-verification-513"
-  digest: sha256:daa9f829f2b0aa6ccd6869c56a1743253c7a4edbfbd25c421cc7a8d78fa32f4a
+  tag: "web-dev-515"
+  digest: sha256:aa982af5b74e7b97ca63751f9d67b1b03bdedef6e52aeeaaf81e87249a7eb5e1
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-codex-ai-voice-smoke-verification-513
-  number: "513"
-  branch: codex/ai-voice-smoke-verification
-  branchLabel: web-codex-ai-voice-smoke-verification
-  commit: 27011b78d1d17772f6ac9729a30b4bbee5ef91e8
-  commitShort: "27011b78d1d1"
+  name: web-dev-515
+  number: "515"
+  branch: develop
+  branchLabel: web-dev
+  commit: a71650819a1f4399caa176e50f283fb45ab8922b
+  commitShort: "a71650819a1f"
 service:
   type: NodePort
   nodePort: 32083
