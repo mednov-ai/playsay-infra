@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-dev-515"
-  digest: sha256:aa982af5b74e7b97ca63751f9d67b1b03bdedef6e52aeeaaf81e87249a7eb5e1
+  tag: "web-codex-unify-teacher-material-catalog-517"
+  digest: sha256:23af9b939db21a8d993a0b8a0a1e0d8fb85cb2ce69c4d55b7c0dfe9a9440d496
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-dev-515
-  number: "515"
-  branch: develop
-  branchLabel: web-dev
-  commit: a71650819a1f4399caa176e50f283fb45ab8922b
-  commitShort: "a71650819a1f"
+  name: web-codex-unify-teacher-material-catalog-517
+  number: "517"
+  branch: codex/unify-teacher-material-catalog
+  branchLabel: web-codex-unify-teacher-material-catalog
+  commit: f5ff039019048d5efad9fe9a44e300899dfb9d9e
+  commitShort: "f5ff03901904"
 service:
   type: NodePort
   nodePort: 32083
