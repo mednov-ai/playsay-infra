@@ -77,6 +77,7 @@ helm upgrade --install jenkins jenkins/jenkins \
   --values "$REPO_ROOT/jenkins/values-ci.yaml" \
   --set-file controller.JCasC.configScripts.playsay-appearance="$REPO_ROOT/jenkins/jcasc/playsay-appearance.yaml" \
   --set-file controller.JCasC.configScripts.playsay-credentials="$REPO_ROOT/jenkins/jcasc/playsay-credentials.yaml" \
+  --set-file controller.JCasC.configScripts.playsay-environment="$REPO_ROOT/jenkins/jcasc/playsay-environment.yaml" \
   --wait \
   --timeout 15m
 

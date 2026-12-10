@@ -1,0 +1,9 @@
+# Global agent environment owned by JCasC, so a controller restart cannot drop it.
+# The seed is a closed read-only Dependency-Check snapshot in each JVM Gradle cache;
+# every run copies it privately and must still refresh advisories successfully.
+jenkins:
+  globalNodeProperties:
+    - envVars:
+        env:
+          - key: DEPENDENCY_SECURITY_CACHE_SEED
+            value: /home/gradle/.gradle/dependency-security-seed
