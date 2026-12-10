@@ -32,22 +32,6 @@ auth:
 whiteboard:
   enabled: false
 
-materialCatalog:
-  enrichment:
-    enabled: true
-    externalEnabled: false
-    pilotMaterialIds: []
-    maxCallsPerHour: 24
-    maxCallsPerDay: 96
-    batchSize: 4
-    # Empty uses ai.openai.model. Ceilings bound what administrators may set; prices must match the model used.
-    model: ""
-    reasoningEffort: low
-    maxUsdPerDay: "1.00"
-    maxUsdPerMonth: "20.00"
-    inputUsdPerMillion: "0"
-    outputUsdPerMillion: "0"
-
 # Anonymous lesson guests. An empty issuer keeps guest tokens rejected and guest entry unavailable.
 lessonGuest:
   issuerUri: ""
