@@ -5,12 +5,12 @@ baseRelease: "release/01.008.09"
 basePlatformCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
 releaseKind: "hotfix"
 integratedDevCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
-baseInfraCommit: "b0794f1767fef6b50dcfb72dae971e3364834b84"
+baseInfraCommit: "fd54d77dbbf15996d86fef6db6870af245152855"
 platformCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
 affectedTargets:
   - "web-app"
 validationSuites:
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "149"
-updatedAt: "2026-12-10T23:40:13Z"
+  build: "150"
+updatedAt: "2026-12-11T00:55:47Z"
