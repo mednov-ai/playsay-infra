@@ -13,12 +13,12 @@ analysis:
   maxRequestsPerDay: 8
 runtime: {javaToolOptions: "-XX:InitialRAMPercentage=20 -XX:MaxRAMPercentage=55 -XX:ActiveProcessorCount=1"}
 image:
-  tag: worksheet-import-codex-ai-worksheet-output-order-55
-  digest: sha256:4211f23cd108dfaa8fa185b39214e131662ea7829baf58543924ef3f10e366dd
+  tag: worksheet-import-feature-materials-mcp-01.009.00-57
+  digest: sha256:b247077841450878a954efab57c6205cccd3d532cf9f1b2e82936725815807b0
 build:
-  name: worksheet-import-codex-ai-worksheet-output-order-55
-  number: "55"
-  branch: codex/ai-worksheet-output-order
-  branchLabel: worksheet-import-codex-ai-worksheet-output-order
-  commit: 1ca0b165e1f942232efb5bb32d88e5f810d8c23f
-  commitShort: 1ca0b165e1f9
+  name: worksheet-import-feature-materials-mcp-01.009.00-57
+  number: "57"
+  branch: feature/materials-mcp-01.009.00
+  branchLabel: worksheet-import-feature-materials-mcp-01.009.00
+  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
+  commitShort: 5fb26bcb7024
