@@ -1,0 +1,105 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hs-mcp-dev-migrate-001
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 2
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 26
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: migrate
+          image: {{ .Values.cluster.image | quote }}
+          command: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "--single-transaction", "-f", "/migration/001.sql"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          env:
+            - name: PGHOST
+              value: {{ .Values.cluster.name }}-rw
+            - name: PGDATABASE
+              value: hs_mcp_dev
+            - name: PGUSER
+              value: hs_mcp_migrator
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hs-mcp-migrator-dev
+                  key: password
+            - name: PGSSLMODE
+              value: verify-full
+            - name: PGSSLROOTCERT
+              value: /ca/ca.crt
+            - name: PGCONNECT_TIMEOUT
+              value: "5"
+          volumeMounts:
+            - name: sql
+              mountPath: /migration
+              readOnly: true
+            - name: ca
+              mountPath: /ca
+              readOnly: true
+      volumes:
+        - name: sql
+          configMap:
+            name: hs-mcp-dev-migrate-001
+        - name: ca
+          secret:
+            secretName: {{ .Values.cluster.name }}-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hs-mcp-dev-migrate-001
+  namespace: {{ .Release.Namespace }}
+data:
+  001.sql: |
+    SET LOCAL statement_timeout = '30s';
+    SELECT pg_advisory_xact_lock(901009001);
+    REVOKE ALL ON DATABASE hs_mcp_dev FROM PUBLIC;
+    GRANT CONNECT ON DATABASE hs_mcp_dev TO hs_mcp_runtime;
+    REVOKE ALL ON SCHEMA public FROM PUBLIC;
+    GRANT USAGE ON SCHEMA public TO hs_mcp_runtime;
+    CREATE TABLE IF NOT EXISTS hs_mcp_migration (version integer PRIMARY KEY);
+    SELECT NOT EXISTS (SELECT 1 FROM hs_mcp_migration WHERE version = 1) AS pending \gset
+    \if :pending
+    -- Provider migration from keycloak-lesson-authenticator, mcp/001.sql at a8880a36.
+    CREATE TABLE hs_mcp_token (
+        id UUID PRIMARY KEY, binding VARCHAR(200) NOT NULL, owner_id VARCHAR(255) NOT NULL,
+        label VARCHAR(100) NOT NULL, permissions VARCHAR(256) NOT NULL,
+        verifier VARCHAR(64) NOT NULL, key_version VARCHAR(40) NOT NULL,
+        issued BIGINT NOT NULL, expires BIGINT NOT NULL, revoked BIGINT, last_used BIGINT,
+        version BIGINT NOT NULL DEFAULT 1
+    );
+    CREATE INDEX hs_mcp_owner ON hs_mcp_token (binding, owner_id);
+    CREATE TABLE hs_mcp_command (
+        binding VARCHAR(200) NOT NULL, command_id UUID NOT NULL, actor VARCHAR(255) NOT NULL,
+        operation VARCHAR(16) NOT NULL, token_id UUID NOT NULL, digest VARCHAR(64) NOT NULL,
+        created BIGINT NOT NULL, PRIMARY KEY(binding,command_id)
+    );
+    INSERT INTO hs_mcp_migration VALUES (1);
+    \endif
+    GRANT SELECT, INSERT, UPDATE ON hs_mcp_token TO hs_mcp_runtime;
+    GRANT SELECT, INSERT ON hs_mcp_command TO hs_mcp_runtime;
