@@ -41,7 +41,7 @@ spec:
       containers:
         {{- if .Values.mcp.enabled }}
         - name: mcp-internal-tls
-          image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+          image: {{ required "Set mcp.listenerImage to a scanned nginx image digest" .Values.mcp.listenerImage | quote }}
           command: ["nginx", "-c", "/etc/mcp/nginx.conf", "-g", "daemon off;"]
           ports:
             - name: mcp-tls
