@@ -1,0 +1,102 @@
+---
+- name: Add only teacher MCP routes to the established DEV HTTPS servers
+  hosts: ax41_hosts:rf_edges
+  gather_facts: false
+  become: true
+  serial: 1
+  any_errors_fatal: true
+  vars:
+    regional: "{{ inventory_hostname == 'playsay-selectel-rf-edge' }}"
+    route_path: "{{ '/etc/nginx/conf.d/honey-school-rf-dev.conf' if regional else '/etc/nginx/conf.d/playsay-honey.conf' }}"
+    online: "{{ 'dev.online.honeyschool.ru' if regional else 'dev.online.honey.school' }}"
+    identity_hosts: "{{ ['dev.ops.honey.school'] if regional else ['dev.key.honey.school', 'dev.ops.honey.school'] }}"
+  tasks:
+    - name: Require exact edge inventory
+      ansible.builtin.assert:
+        that:
+          - (inventory_hostname == 'playsay-ax41' and ansible_host == '65.109.55.110') or (regional and ansible_host == '94.102.89.213')
+    - name: Inspect current routes
+      ansible.builtin.slurp:
+        src: "{{ route_path }}"
+      register: current
+      no_log: true
+    - name: Require one HTTP server followed by one HTTPS server per DEV hostname
+      vars:
+        sections: "{{ (current.content | b64decode).split('server_name ' ~ item ~ ';') }}"
+      ansible.builtin.assert:
+        that:
+          - sections | length == 3
+          - "'listen 443 ssl' in sections[1].rsplit('server {', 1)[-1]"
+          - "('location = /api/materials/ai-draft' if item == online else '/keycloak/') in sections[2].split('server {')[0]"
+      loop: "{{ identity_hosts + [online] }}"
+    - name: Update the DEV servers with rollback
+      block:
+        - name: Exclude the private identity provider from external routing
+          ansible.builtin.blockinfile:
+            path: "{{ route_path }}"
+            insertafter: "^    server_name {{ item | regex_escape }};$"
+            marker: "    # {mark} DEV MCP {{ item }}"
+            block: |
+              {% if regional %}
+                  location ^~ /keycloak/realms/playsay/hs-mcp { return 404; }
+                  location ^~ /keycloak/realms/playsay-lesson-guest/hs-mcp { return 404; }
+              {% else %}
+                  location ~* ^/keycloak/realms/[^/]+/hs-mcp { return 404; }
+              {% endif %}
+            backup: true
+          loop: "{{ identity_hosts }}"
+          register: identity
+        - name: Bound the MCP transport and preserve the trusted upstream
+          ansible.builtin.blockinfile:
+            path: "{{ route_path }}"
+            insertafter: "^    server_name {{ online | regex_escape }};$"
+            marker: "    # {mark} DEV MCP {{ online }}"
+            backup: true
+            block: |
+                  location = /api/mcp {
+                      client_max_body_size 4m;
+                      access_log off;
+                      proxy_http_version 1.1;
+                      proxy_request_buffering off;
+                      proxy_buffering off;
+                      proxy_set_header X-Forwarded-Host $host;
+                      proxy_set_header X-Forwarded-Proto https;
+                  {% if regional %}
+                      proxy_pass https://65.109.55.110;
+                      proxy_ssl_server_name on;
+                      proxy_ssl_name dev.online.honey.school;
+                      proxy_ssl_protocols TLSv1.2;
+                      proxy_ssl_session_reuse off;
+                      proxy_ssl_verify on;
+                      proxy_ssl_verify_depth 3;
+                      proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+                      proxy_set_header Host dev.online.honey.school;
+                      proxy_set_header X-Real-IP $remote_addr;
+                      proxy_set_header X-Forwarded-For $remote_addr;
+                  {% else %}
+                      proxy_pass http://10.60.0.30:32083;
+                      proxy_set_header Host $host;
+                      proxy_set_header X-Forwarded-For $honey_school_client_ip;
+                  {% endif %}
+                  }
+          register: transport
+        - name: Validate active configuration
+          ansible.builtin.command: nginx -t
+          changed_when: false
+          when: not ansible_check_mode
+        - name: Gracefully reload the validated routes
+          ansible.builtin.service:
+            name: nginx
+            state: reloaded
+          when: not ansible_check_mode and (identity.changed or transport.changed)
+      rescue:
+        - name: Restore the original nginx file
+          ansible.builtin.copy:
+            content: "{{ current.content | b64decode }}"
+            dest: "{{ route_path }}"
+            mode: "0644"
+          no_log: true
+          when: not ansible_check_mode
+        - name: Report the unsuccessful route change
+          ansible.builtin.fail:
+            msg: DEV MCP edge activation failed. Verify the restored configuration.

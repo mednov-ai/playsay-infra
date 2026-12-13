@@ -136,6 +136,13 @@ log_format rf_dev_livekit_signal 'msec=$msec request_id=$request_id status=$stat
 {% endmacro %}
 
 {% macro image_upload_locations(route, forwarded_proto) %}
+{% if route.hostname == 'dev.online.honeyschool.ru' %}
+    location = /api/mcp {
+        client_max_body_size 4m;
+        access_log off;
+{{ proxy_to_origin(route, forwarded_proto) }}
+    }
+{% endif %}
 {% for upload_route in [
   {'location': '~ ^/api/(?:materials/[^/]+/(?:image-page|assets/images)|schedule/lessons/[^/]+/image-page)$', 'limit': '21m'},
   {'location': '= /api/worksheet-imports', 'limit': '129m'},
@@ -165,6 +172,9 @@ log_format rf_dev_livekit_signal 'msec=$msec request_id=$request_id status=$stat
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
 
+{% if route.hostname == 'dev.ops.honey.school' %}
+    location ^~ /keycloak/realms/{{ realm }}/hs-mcp { return 404; }
+{% endif %}
     location ^~ /keycloak/realms/{{ realm }}/ {
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
