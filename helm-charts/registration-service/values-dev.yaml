@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-registration-service
-  tag: "registration-dev-90"
-  digest: sha256:e0076ffb6dcef1602141ecbc66b90cdd107048ce79dbf2311494f6d9f22c7ecd
+  tag: "registration-feature-materials-mcp-01.009.00-99"
+  digest: sha256:a038bdf386534544421341e4b162d532719671c5173a705575830d3e1b3c5fe3
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: registration-dev-90
-  number: "90"
-  branch: develop
-  branchLabel: registration-dev
-  commit: c519607620131d8dc2d237972ff1d8a0de260a03
-  commitShort: "c51960762013"
+  name: registration-feature-materials-mcp-01.009.00-99
+  number: "99"
+  branch: feature/materials-mcp-01.009.00
+  branchLabel: registration-feature-materials-mcp-01.009.00
+  commit: 78cb429ac8269eed26ed014f5421dac21505a753
+  commitShort: "78cb429ac826"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
@@ -52,7 +52,6 @@ resources:
   limits:
     cpu: 500m
     memory: 384Mi
-
 mcp:
   enabled: false
   existingSecret: "hs-mcp-registration-service-dev"
