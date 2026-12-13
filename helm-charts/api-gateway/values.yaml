@@ -247,3 +247,7 @@ games:
       limits:
         cpu: 500m
         memory: 1Gi
+
+mcp:
+  enabled: false
+  existingSecret: ""

@@ -52,3 +52,7 @@ resources:
   limits:
     cpu: 500m
     memory: 384Mi
+
+mcp:
+  enabled: false
+  existingSecret: "hs-mcp-registration-service-dev"

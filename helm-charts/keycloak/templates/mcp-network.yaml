@@ -1,0 +1,39 @@
+{{- if and .Values.mcp.enabled (eq .Values.mcp.existingSecret "hs-mcp-keycloak-dev") }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: keycloak-mcp-dev
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/name: keycloak
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: 8444
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: playsay-dev
+          podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: [api-gateway, registration-service]
+    - ports:
+        - port: 8080
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: playsay-dev
+        - podSelector: {}
+        - ipBlock:
+            cidr: 10.60.0.1/32
+    - ports:
+        - port: 9000
+      from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+{{- end }}
