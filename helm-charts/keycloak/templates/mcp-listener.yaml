@@ -1,0 +1,52 @@
+{{- if .Values.mcp.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/component: keycloak
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/name: keycloak
+  ports:
+    - name: https
+      port: 443
+      targetPort: mcp-tls
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-mcp
+data:
+  nginx.conf: |
+    worker_processes 1;
+    error_log stderr warn;
+    pid /tmp/nginx.pid;
+    events { worker_connections 128; }
+    http {
+      access_log off;
+      client_body_temp_path /tmp/body;
+      proxy_temp_path /tmp/proxy;
+      fastcgi_temp_path /tmp/fastcgi;
+      uwsgi_temp_path /tmp/uwsgi;
+      scgi_temp_path /tmp/scgi;
+      server {
+        listen 8444 ssl;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_certificate /etc/mcp-tls/tls.crt;
+        ssl_certificate_key /etc/mcp-tls/tls.key;
+        client_max_body_size 16k;
+        location ~ ^/keycloak/realms/[a-zA-Z0-9._-]+/hs-mcp/(issue|list|rotate|revoke|purge|verify)$ {
+          limit_except POST { deny all; }
+          proxy_set_header X-Forwarded-Proto https;
+          proxy_set_header X-Forwarded-For $remote_addr;
+          proxy_set_header Authorization "";
+          proxy_set_header Cookie "";
+          proxy_buffering off;
+          proxy_pass http://127.0.0.1:8080;
+        }
+        location / { return 404; }
+      }
+    }
+{{- end }}

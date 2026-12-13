@@ -147,3 +147,7 @@ resources:
   limits:
     cpu: '2'
     memory: 1536Mi
+
+mcp:
+  enabled: false
+  existingSecret: "hs-mcp-api-gateway-prod"

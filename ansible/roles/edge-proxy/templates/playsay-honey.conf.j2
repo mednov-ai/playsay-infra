@@ -23,6 +23,7 @@ limit_req_zone $binary_remote_addr zone=playsay_hooks:10m rate=5r/s;
 
 {% macro image_upload_locations(route, forwarded_proto) %}
 {% for upload_route in [
+  {'location': '= /api/mcp', 'limit': '4m'},
   {'location': '~ ^/api/(?:materials/[^/]+/(?:image-page|assets/images)|schedule/lessons/[^/]+/image-page)$', 'limit': '21m'},
   {'location': '= /api/worksheet-imports', 'limit': '129m'},
   {'location': '= /api/materials/ai-draft', 'limit': '3m'}
@@ -224,6 +225,9 @@ server {
         return 301 /keycloak/;
     }
 
+    # Keycloak MCP service clients use a separate internal TLS listener.
+    location ~* ^/keycloak/realms/[^/]+/hs-mcp(?:/|$) { return 404; }
+
     location /keycloak/ {
         proxy_pass http://{{ route.legacy_keycloak_upstream }};
         proxy_http_version 1.1;
@@ -289,6 +293,9 @@ server {
     location = /keycloak {
         return 301 /keycloak/;
     }
+
+    # Keycloak MCP service clients use a separate internal TLS listener.
+    location ~* ^/keycloak/realms/[^/]+/hs-mcp(?:/|$) { return 404; }
 
     location /keycloak/ {
         proxy_pass http://{{ route.keycloak_upstream }};

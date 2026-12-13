@@ -68,3 +68,7 @@ postgresql:
     persistence:
       enabled: true
       size: 4Gi
+
+mcp:
+  enabled: false
+  existingSecret: "hs-mcp-keycloak-dev"

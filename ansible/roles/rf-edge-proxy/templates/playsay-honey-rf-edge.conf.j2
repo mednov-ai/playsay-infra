@@ -137,6 +137,7 @@ log_format rf_dev_livekit_signal 'msec=$msec request_id=$request_id status=$stat
 
 {% macro image_upload_locations(route, forwarded_proto) %}
 {% for upload_route in [
+  {'location': '= /api/mcp', 'limit': '4m'},
   {'location': '~ ^/api/(?:materials/[^/]+/(?:image-page|assets/images)|schedule/lessons/[^/]+/image-page)$', 'limit': '21m'},
   {'location': '= /api/worksheet-imports', 'limit': '129m'},
   {'location': '= /api/materials/ai-draft', 'limit': '3m'}
@@ -164,6 +165,8 @@ log_format rf_dev_livekit_signal 'msec=$msec request_id=$request_id status=$stat
     location = /keycloak/realms/{{ realm }} {
 {{ proxy_to_origin(route, forwarded_proto) }}
     }
+
+    location ^~ /keycloak/realms/{{ realm }}/hs-mcp { return 404; }
 
     location ^~ /keycloak/realms/{{ realm }}/ {
 {{ proxy_to_origin(route, forwarded_proto) }}

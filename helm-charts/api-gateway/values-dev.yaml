@@ -39,7 +39,8 @@ lessonAccess:
 materialCatalog:
   enrichment:
     enabled: true
-    externalEnabled: true
+    # Keep the existing pilot list, but do not send a new classifier version to a paid provider.
+    externalEnabled: false
     # The 20 study materials copied once from production on 2026-12-09 (design decision 18).
     pilotMaterialIds:
       - fe8f34d2-1a1a-4925-a9e2-28c201c17781
@@ -186,3 +187,7 @@ games:
     dryRun: true
     drained: false
     runId: dev-cutover-2511-checksum
+
+mcp:
+  enabled: false
+  existingSecret: "hs-mcp-api-gateway-dev"

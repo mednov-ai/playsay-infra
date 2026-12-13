@@ -39,12 +39,51 @@ spec:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
       containers:
+        {{- if .Values.mcp.enabled }}
+        - name: mcp-internal-tls
+          image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+          command: ["nginx", "-c", "/etc/mcp/nginx.conf", "-g", "daemon off;"]
+          ports:
+            - name: mcp-tls
+              containerPort: 8444
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          resources:
+            requests:
+              cpu: 5m
+              memory: 12Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: mcp-tls
+              mountPath: /etc/mcp-tls
+              readOnly: true
+            - name: mcp-listener
+              mountPath: /etc/mcp
+              readOnly: true
+            - name: mcp-tmp
+              mountPath: /tmp
+        {{- end }}
         - name: keycloak
           image: "{{ .Values.image.repository }}@{{ .Values.image.digest }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - start
+          {{- if .Values.mcp.enabled }}
+          envFrom:
+            - secretRef:
+                name: {{ required "mcp.existingSecret is required when MCP is enabled" .Values.mcp.existingSecret | quote }}
+          {{- end }}
           env:
+            - name: HS_MCP_ENABLED
+              value: {{ .Values.mcp.enabled | quote }}
             - name: KC_BOOTSTRAP_ADMIN_USERNAME
               value: admin
             - name: KC_BOOTSTRAP_ADMIN_PASSWORD
@@ -133,6 +172,17 @@ spec:
               readOnly: true
       terminationGracePeriodSeconds: 30
       volumes:
+        {{- if .Values.mcp.enabled }}
+        - name: mcp-tls
+          secret:
+            secretName: {{ printf "%s-tls" .Values.mcp.existingSecret | quote }}
+        - name: mcp-listener
+          configMap:
+            name: {{ .Release.Name }}-mcp
+        - name: mcp-tmp
+          emptyDir:
+            sizeLimit: 8Mi
+        {{- end }}
         - name: playsay-theme
           configMap:
             name: keycloak-playsay-theme

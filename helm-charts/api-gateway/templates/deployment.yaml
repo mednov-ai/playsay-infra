@@ -35,6 +35,11 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.service.targetPort }}
+          {{- if .Values.mcp.enabled }}
+          envFrom:
+            - secretRef:
+                name: {{ required "mcp.existingSecret is required when MCP is enabled" .Values.mcp.existingSecret | quote }}
+          {{- end }}
           env:
             - name: PLAYSAY_CATALOG_ENRICHMENT_ENABLED
               value: {{ .Values.materialCatalog.enrichment.enabled | quote }}
@@ -60,6 +65,8 @@ spec:
               value: {{ .Values.materialCatalog.enrichment.inputUsdPerMillion | quote }}
             - name: PLAYSAY_CATALOG_ENRICHMENT_OUTPUT_USD_PER_MILLION
               value: {{ .Values.materialCatalog.enrichment.outputUsdPerMillion | quote }}
+            - name: HS_MCP_ENABLED
+              value: {{ .Values.mcp.enabled | quote }}
             - name: PLAYSAY_GAMES_MAINTENANCE
               value: {{ .Values.games.maintenance | quote }}
             - name: PLAYSAY_GAMES_WRITES_ENABLED
