@@ -7,6 +7,18 @@ metadata:
     argocd.argoproj.io/sync-options: Prune=false
     helm.sh/resource-policy: keep
 spec:
+  managed:
+    roles:
+      - name: hs_mcp_migrator
+        login: true
+        connectionLimit: 2
+        passwordSecret:
+          name: hs-mcp-migrator-dev
+      - name: hs_mcp_runtime
+        login: true
+        connectionLimit: 16
+        passwordSecret:
+          name: hs-mcp-runtime-dev
   instances: 1
   imageName: {{ .Values.cluster.image | quote }}
   stopDelay: 300

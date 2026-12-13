@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: hs-mcp-dev
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    helm.sh/resource-policy: keep
+spec:
+  name: hs_mcp_dev
+  owner: hs_mcp_migrator
+  databaseReclaimPolicy: retain
+  cluster:
+    name: {{ .Values.cluster.name }}
