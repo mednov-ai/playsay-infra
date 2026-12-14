@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-email-service
-  tag: "email-feature-materials-mcp-01.009.00-66"
-  digest: sha256:20b2964893218d6df05c5dc6960ccccc7b243f5ca5e425a7972d359bb1cd551e
+  tag: "email-dev-67"
+  digest: sha256:5c4cea45bc06abb763e96299498e32e917e119da76d09e6d580317e5124a8e7f
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: email-feature-materials-mcp-01.009.00-66
-  number: "66"
-  branch: feature/materials-mcp-01.009.00
-  branchLabel: email-feature-materials-mcp-01.009.00
-  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
-  commitShort: "5fb26bcb7024"
+  name: email-dev-67
+  number: "67"
+  branch: develop
+  branchLabel: email-dev
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: "852db53ad47e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
