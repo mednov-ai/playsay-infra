@@ -13,12 +13,12 @@ analysis:
   maxRequestsPerDay: 8
 runtime: {javaToolOptions: "-XX:InitialRAMPercentage=20 -XX:MaxRAMPercentage=55 -XX:ActiveProcessorCount=1"}
 image:
-  tag: worksheet-import-feature-materials-mcp-01.009.00-58
-  digest: sha256:323260b42943cc2ee98ff2e9a02932d2d6faf75d0df8fbdfcd56d48e2e156789
+  tag: worksheet-import-dev-59
+  digest: sha256:acc56ddddb76c4c8894fb0a5f9506b5a8871007bcceb1c66d15fd19f44d32d0f
 build:
-  name: worksheet-import-feature-materials-mcp-01.009.00-58
-  number: "58"
-  branch: feature/materials-mcp-01.009.00
-  branchLabel: worksheet-import-feature-materials-mcp-01.009.00
-  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
-  commitShort: 5fb26bcb7024
+  name: worksheet-import-dev-59
+  number: "59"
+  branch: develop
+  branchLabel: worksheet-import-dev
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: 852db53ad47e
