@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-api-gateway
-  tag: "api-feature-materials-mcp-01.009.00-290"
-  digest: sha256:9c6b14ebc0728cff6b3c8702bdff0338db4db52109a437d00f419d1c866c85a4
+  tag: "api-feature-materials-mcp-01.009.00-293"
+  digest: sha256:6fdac80311a7385d2ed81b358d13a54d661e2cb1228e51ec4181deb5ccd9c594
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: api-feature-materials-mcp-01.009.00-290
-  number: "290"
+  name: api-feature-materials-mcp-01.009.00-293
+  number: "293"
   branch: feature/materials-mcp-01.009.00
   branchLabel: api-feature-materials-mcp-01.009.00
-  commit: 83864458af5a86cc608c92542a165c14afbe0cca
-  commitShort: "83864458af5a"
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: "852db53ad47e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
