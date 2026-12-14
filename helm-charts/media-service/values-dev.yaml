@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-media-service
-  tag: "media-feature-materials-mcp-01.009.00-63"
-  digest: sha256:55c0b637a6525b3909dddbad91d386019b3a50eac66353430176b0f9f0711110
+  tag: "media-dev-64"
+  digest: sha256:75ac6b842d863196c04f1686595832c5d2abec49ecb256167e5080b9eb81f81e
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: media-feature-materials-mcp-01.009.00-63
-  number: "63"
-  branch: feature/materials-mcp-01.009.00
-  branchLabel: media-feature-materials-mcp-01.009.00
-  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
-  commitShort: "5fb26bcb7024"
+  name: media-dev-64
+  number: "64"
+  branch: develop
+  branchLabel: media-dev
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: "852db53ad47e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
