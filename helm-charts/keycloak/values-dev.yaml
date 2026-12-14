@@ -5,18 +5,18 @@ theme:
     - https://dev.online.honeyschool.ru
 image:
   repository: ghcr.io/mednov-ai/playsay-keycloak
-  tag: "keycloak-feature-materials-mcp-01.009.00-63"
-  digest: sha256:1de77eff201be1ef552f6273be144b54f3a13b7c33a40414796f6769f80368cc
+  tag: "keycloak-feature-materials-mcp-01.009.00-64"
+  digest: sha256:c03768e47ccd4c83f0babb7ea3f125af3db72f0618ee7be695dca740e37ebb75
   pullPolicy: IfNotPresent
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: keycloak-feature-materials-mcp-01.009.00-63
-  number: "63"
+  name: keycloak-feature-materials-mcp-01.009.00-64
+  number: "64"
   branch: feature/materials-mcp-01.009.00
   branchLabel: keycloak-feature-materials-mcp-01.009.00
-  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
-  commitShort: 5fb26bcb7024
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: 852db53ad47e
 global:
   security:
     allowInsecureImages: true
