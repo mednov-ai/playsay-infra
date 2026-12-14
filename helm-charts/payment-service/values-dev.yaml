@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-payment-service
-  tag: "payment-feature-materials-mcp-01.009.00-50"
-  digest: sha256:7fe9b14c530bafce42a5e2ff831c7259f19c71bf2163b8eb3c7986c3a4beb6e3
+  tag: "payment-dev-51"
+  digest: sha256:3d378060b92b9037fb3b9f0415981d6eef74164237bfd0c76ab92d1e45ecfff7
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: payment-feature-materials-mcp-01.009.00-50
-  number: "50"
-  branch: feature/materials-mcp-01.009.00
-  branchLabel: payment-feature-materials-mcp-01.009.00
-  commit: 5fb26bcb7024652afae01477bd592f0cba2fb46b
-  commitShort: "5fb26bcb7024"
+  name: payment-dev-51
+  number: "51"
+  branch: develop
+  branchLabel: payment-dev
+  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
+  commitShort: "852db53ad47e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
