@@ -53,6 +53,6 @@ resources:
     cpu: 500m
     memory: 384Mi
 mcp:
-  enabled: false
+  enabled: true
   listenerImage: "ghcr.io/mednov-ai/playsay-web-app@sha256:4f7ef5efbf62144245015e6a188008996d06e7a50aa12160c58b3ce3b77c7fa9"
   existingSecret: "hs-mcp-registration-service-dev"
