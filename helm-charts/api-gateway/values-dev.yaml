@@ -188,5 +188,5 @@ games:
     drained: false
     runId: dev-cutover-2511-checksum
 mcp:
-  enabled: false
+  enabled: true
   existingSecret: "hs-mcp-api-gateway-dev"
