@@ -308,6 +308,10 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Teacher audio for shared external activities — 2026-12-15
+
+Release `01.008.11` changes only the web image. The teacher now hears the audio of a shared external activity: Chrome tab capture silences the captured tab, so the lesson page plays the captured track locally. The source is `b614f0aa66ea8dd68bfa8e97d981d57e3f72fa67` and ready infra is `bd6707c390d921304ad93704d4fd116d9f903b14`. The extension canary on both production origins is pending. See the [production verification and rollback](../migrations/ax41/evidence/20261215-release-01.008.11-external-activity-teacher-audio.md).
+
 ### Classroom camera column — 2026-12-11
 
 Release `01.008.10` changes only the web image. Individual lessons keep both desktop cameras stacked beside the inline vocabulary. Group teacher columns stack full-width cameras before placing the rest side by side. The source is `dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed` and ready infra is `c5a70ccac40cbc4b137a4d3bb446b3435a8796e8`. An authenticated production lesson is not verified. See the [production verification and rollback](../migrations/ax41/evidence/20261211-release-01.008.10-classroom-camera-column.md).
