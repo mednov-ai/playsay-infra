@@ -1,16 +1,16 @@
 schemaVersion: 1
-status: ready
-releaseBranch: "release/01.008.10"
-baseRelease: "release/01.008.09"
-basePlatformCommit: "5b043adccb296f2190003fde584e16a28b9c84df"
+status: building
+releaseBranch: "release/01.008.12"
+baseRelease: "release/01.008.11"
+basePlatformCommit: "b614f0aa66ea8dd68bfa8e97d981d57e3f72fa67"
 releaseKind: "hotfix"
-integratedDevCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
-baseInfraCommit: "fd54d77dbbf15996d86fef6db6870af245152855"
-platformCommit: "dfcc7fcce47a3437ae0dd5e25690aabc9c91bbed"
+integratedDevCommit: "98f3f8db467df11cf3b1f0f54d18be5d64dbd09b"
+baseInfraCommit: "bd6707c390d921304ad93704d4fd116d9f903b14"
+platformCommit: "98f3f8db467df11cf3b1f0f54d18be5d64dbd09b"
 affectedTargets:
   - "web-app"
 validationSuites:
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "150"
-updatedAt: "2026-12-11T01:05:21Z"
+  build: "152"
+updatedAt: "2026-12-16T16:02:12Z"
