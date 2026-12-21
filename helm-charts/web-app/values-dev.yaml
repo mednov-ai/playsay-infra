@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-dev-535"
-  digest: sha256:358226afde2237e674ac5fea76f309ffcb10ead26bbef9032f639fa5ab207dde
+  tag: "web-dev-537"
+  digest: sha256:bfbf0f0f7de880e910cc3ac288e38d0fe25a239b9b5d9fcc382f1c890dbff869
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-dev-535
-  number: "535"
+  name: web-dev-537
+  number: "537"
   branch: develop
   branchLabel: web-dev
-  commit: 1f01508a2f8218949252096ccf42ad9b5354d4d8
-  commitShort: "1f01508a2f82"
+  commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154
+  commitShort: "6d1b34f9be64"
 service:
   type: NodePort
   nodePort: 32083
