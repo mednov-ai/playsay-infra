@@ -1,10 +1,10 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-vocabulary-service
-  tag: "vocabulary-dev-104"
-  digest: sha256:ccd63f7e41202d2a15524a34b83c911d46e8aa02aede4400cb6d33d5b1ee9102
+  tag: "vocabulary-dev-105"
+  digest: sha256:6796a624fa08dfdb5dce2bfc47d035dfbea195a9eb117c2004cb218fd4a50ec9
 imagePullSecrets:
   - name: ghcr-pull-secret
-build: {name: vocabulary-dev-104, number: "104", branch: develop, branchLabel: vocabulary-dev, commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be, commitShort: 852db53ad47e}
+build: {name: vocabulary-dev-105, number: "105", branch: develop, branchLabel: vocabulary-dev, commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154, commitShort: 6d1b34f9be64}
 service: {type: ClusterIP}
 updateStrategy:
   type: RollingUpdate
