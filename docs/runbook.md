@@ -503,7 +503,7 @@ Enable and verify in this order: database/role and bucket policy, worksheet serv
 
 Safe diagnostics are session status counts, page/source counts, job lease age, raster/analysis durations, retry/failure class, blocker counts and cleanup age. Do not print or query source bytes, OCR text, prompts, answers, correct options, flashcard backs, object keys, access credentials or learner responses. A growing oldest-lease age indicates a stuck worker; a growing oldest-staging age indicates cleanup failure. Provider failure is not an availability incident while manual continuation succeeds.
 
-The accepted dev real-provider profile uses `gpt-5.6-sol`, reasoning effort `low`, and a bounded `PT120S` timeout per page or packet request. This leaves headroom for structured vision output while remaining below the five-minute worker lease; keep production on the disabled stub baseline until its own reviewed enablement.
+The shared DEV and PROD worksheet profile uses `gpt-6.1-terra`, reasoning effort `low`, and a bounded `PT120S` timeout per page or packet request. This leaves headroom for structured vision output while remaining below the five-minute worker lease; keep production on the disabled stub baseline until its own reviewed enablement.
 
 ## Production 100-Lesson Capacity Profile
 
@@ -792,7 +792,7 @@ OpenTofu remains the source of truth even though day-to-day operations are visua
 
 ## Vocabulary service
 
-`vocabulary-service` разворачивается ArgoCD в `playsay-dev`, использует общий `playsay-app-db`, порт `8088` и secret `playsay-openai` только с чувствительным `api-key`. Модель и reasoning effort являются проверяемой Git-конфигурацией: профиль этого хотфикса использует `gpt-6.1-terra` и `low` для словарных подсказок. Jenkins job `playsay-vocabulary-service-develop` выполняет идемпотентные `liquibase status/update` на каждом deployable build, собирает `playsay-vocabulary-service` и обновляет `helm-charts/vocabulary-service/values-dev.yaml`. Не добавляйте для vocabulary оптимизацию skip-by-changelog-diff: она может оставить новый namespace/database без таблиц, если первый webhook build не запускал migration. Web и keyboard nginx направляют `/api/vocabulary/**` на ClusterIP `vocabulary-service`; этот location обязан передавать `Upgrade`/`Connection` и увеличенные read/send timeout для authenticated `/api/vocabulary/ws`. Отсутствие OpenAI key не блокирует ручное сохранение карточек. Web UI автоматически запрашивает до трёх уверенных вариантов после ввода слова и позволяет перегенерировать их с пользовательским уточнением и исключением уже показанных переводов. Classroom preview получает до пяти слов через `/api/vocabulary/overview`, подписывается на владельца словаря через `vocabulary.subscribe` и после каждого reconnect повторяет REST recovery; teacher subscription должна fail-closed, если actor не управляет уроком/учеником.
+`vocabulary-service` разворачивается ArgoCD в `playsay-dev`, использует общий `playsay-app-db`, порт `8088` и secret `playsay-openai` только с чувствительным `api-key`. Модель и reasoning effort являются проверяемой Git-конфигурацией: целевой профиль DEV и PROD для словарных подсказок — `gpt-6-luna` и `medium`. После синхронизации проверьте обе переменные модели и effort в Deployment и версию образа с детским промптом. Проверьте перевод идиомы в контексте, новый пример и ручной ввод при отсутствии подходящего значения. Jenkins job `playsay-vocabulary-service-develop` выполняет идемпотентные `liquibase status/update` на каждом deployable build, собирает `playsay-vocabulary-service` и обновляет `helm-charts/vocabulary-service/values-dev.yaml`. Не добавляйте для vocabulary оптимизацию skip-by-changelog-diff: она может оставить новый namespace/database без таблиц, если первый webhook build не запускал migration. Web и keyboard nginx направляют `/api/vocabulary/**` на ClusterIP `vocabulary-service`; этот location обязан передавать `Upgrade`/`Connection` и увеличенные read/send timeout для authenticated `/api/vocabulary/ws`. Отсутствие OpenAI key не блокирует ручное сохранение карточек. Web UI автоматически запрашивает до трёх уверенных вариантов после ввода слова и позволяет перегенерировать их с пользовательским уточнением и исключением уже показанных переводов. Classroom preview получает до пяти слов через `/api/vocabulary/overview`, подписывается на владельца словаря через `vocabulary.subscribe` и после каждого reconnect повторяет REST recovery; teacher subscription должна fail-closed, если actor не управляет уроком/учеником.
 
 Инцидент release `01.005.00` показал, что совпадение source commit у release/develop не гарантирует применённую schema: production vocabulary pod запускал новый код поверх ledger только до 2026-07-29, и `/api/vocabulary/overview` отвечал `500` из-за отсутствующих таблиц/колонок. Ремедиация, backup и точный applied set зафиксированы в `migrations/ax41/evidence/20260828-release-01.005.00-vocabulary-schema-remediation.md`; последующие promotion обязаны проходить общий schema-convergence gate выше.
 
@@ -2056,6 +2056,8 @@ The bootstrap/add-ons script runs it automatically after Jenkins is installed. T
 - `playsay-keyboard-backend-develop`: downstream keyboard backend job;
 - `playsay-keyboard-frontend-develop`: downstream keyboard frontend job.
 
+The DEV Keycloak rollout check matches the container named `keycloak` in the StatefulSet and every replica against the requested digest. A TLS proxy may appear first and uses its own image. Require a fully observed rollout, the expected container names and ready containers with zero restarts in every replica.
+
 Both dispatchers have `BRANCH_NAME`, `GITHUB_BEFORE`, `GITHUB_AFTER`, optional `FORCE_TARGETS=all|target1,target2`, and `MAX_PARALLEL_MODULE_JOBS`. DEV and release accept requests from 1 to 4 and cap each dispatcher at two concurrent module jobs. The gateway runs alone, followed by batches of up to two other modules. The web job runs last. The shared Kubernetes cloud cap remains four agent pods across all jobs. The analysis agent is released before downstream work. Module jobs are manual/dispatcher-only and do not have GitHub webhook triggers. All module jobs checkout `GITHUB_AFTER` when it is provided, so they build the same source commit the dispatcher analyzed. Immediately before a deployable GitOps update, every module job runs `scripts/ci/assert-current-branch-head.sh`; if a newer push moved the branch, the stale build exits without changing infra. `playsay-platform-develop` stays available as a manual dev-only full rebuild safety valve with `AFFECTED_TARGETS=all`, but it is no longer part of automatic dispatch and rejects `release/*`.
 
 Parallel module jobs may update different chart files on `playsay-infra/develop` at the same time. A rejected non-fast-forward GitOps push is expected in that race: `scripts/ci/update-environment-image.sh` must return to its stable workspace, remove the stale temporary clone, clone the latest infra branch again, reapply only the owned chart update, and retry up to five times. Do not interpret the first rejected push as a missing `develop` branch, and do not serialize the dispatcher merely to avoid this recoverable Git race.
@@ -2463,7 +2465,15 @@ ai:
     enabled: true
     existingSecret: playsay-openai
     apiKeyKey: api-key
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
+    models:
+      materialDraft: gpt-6.2-sol
+      answerSuggestion: gpt-6.1-terra
+      htmlGameMetadata: gpt-6.1-terra
+    reasoning:
+      materialDraft: medium
+      answerSuggestion: low
+      htmlGameMetadata: low
     baseUrl: https://api.openai.com/v1
 database:
   existingSecret: playsay-app-db
@@ -2483,7 +2493,7 @@ Sprint 4 material authoring can run in two modes:
 - `PLAYSAY_AI_PROVIDER=stub`: deterministic local draft generator, no external API call.
 - `PLAYSAY_AI_PROVIDER=openai`: `api-gateway` calls the OpenAI Responses API and requests JSON Schema / Structured Outputs for the Play&Say material draft.
 
-The model and reasoning efforts are ordinary environment-specific Git configuration. The workload-routing profile overrides the gateway model separately for full drafts (gpt-6.2-sol, medium), answers and HTML game metadata (gpt-6.1-terra, low). Each override falls back to OPENAI_MODEL when absent. Gateway and vocabulary illustrations use gpt-image-2.5-flare, low quality, opaque 1024×1024 PNG. Existing image attachments retain their original type. Backend startup rejects any effort outside `none|low|medium|high|xhigh|max`.
+DEV and PROD use matching text model and effort pairs in Git. The workload-routing profile overrides the gateway model separately for full drafts (gpt-6.2-sol, medium), answers and HTML game metadata (gpt-6.1-terra, low). Each override falls back to OPENAI_MODEL (gpt-6.2-sol) when absent. The HTML game adapter uses gpt-6.2-sol with medium effort. Verify an adapted game against its original interactions before promotion. The DEV response limit is 8192 tokens and the PROD default is 120000. Both image providers use `gpt-image-2.5-flare` in DEV and PROD. The clients request `quality=low`, opaque PNG at 1024×1024, and validate the decoded image before publication. Previously saved images keep their original bytes and MIME types until explicitly regenerated. Backend startup rejects any effort outside `none|low|medium|high|xhigh|max`.
 
 The Kubernetes secret `playsay-openai` contains only `api-key`. Dev and prod use separate OpenAI Platform projects and keys.
 
@@ -2515,12 +2525,14 @@ After deploying the chart, verify the non-secret configuration without printing 
 
 ```bash
 KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n "$TARGET_NAMESPACE" get deploy api-gateway \
-  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E 'PLAYSAY_AI_PROVIDER|OPENAI_MODEL|OPENAI_.*REASONING_EFFORT'
+  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E '^(PLAYSAY_AI_PROVIDER|OPENAI_MODEL|OPENAI_IMAGE_MODEL|OPENAI_(MATERIAL_DRAFT|ANSWER_SUGGESTION|HTML_GAME)_(MODEL|REASONING_EFFORT))='
+KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n "$TARGET_NAMESPACE" get deploy game-adapter-service \
+  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E '^OPENAI_(MODEL|REASONING_EFFORT|MAX_OUTPUT_TOKENS)='
 KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n "$TARGET_NAMESPACE" get deploy vocabulary-service \
-  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E 'PLAYSAY_VOCABULARY_OPENAI_(MODEL|REASONING_EFFORT)'
+  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E '^PLAYSAY_VOCABULARY_(OPENAI_(MODEL|REASONING_EFFORT)|MEDIA_(GENERATOR|MODEL))='
 ```
 
-Verify the operation-specific model/effort pairs above using `python3 scripts/test-ai-workload-routing.py` and the deployed image revision. Production uses its pinned numeric release until separately promoted. Run authenticated smokes for material draft, answer suggestions, HTML-game metadata and vocabulary suggestions; record no prompt, user content or secret values.
+Verify the operation-specific model/effort pairs above using `python3 scripts/test-ai-workload-routing.py` and the deployed image revision. Production uses its pinned numeric release until separately promoted. Check both service image revisions before enabling the model. The older gateway can still convert results to small JPEGs. In an authorized smoke test, reopen a legacy JPEG and a newly generated material image through the authenticated asset route. Verify a new vocabulary candidate through the reviewer route without publishing it as a shared asset. Confirm PNG, dimensions and opacity for both new images. Run authenticated smokes for material draft, answer suggestions, HTML-game metadata and vocabulary suggestions; record no prompt, user content or secret values.
 
 ## Teacher material catalog and background classification
 
