@@ -77,7 +77,7 @@ ai:
     enabled: true
     existingSecret: playsay-openai
     apiKeyKey: api-key
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     models:
       materialDraft: gpt-6.2-sol
       answerSuggestion: gpt-6.1-terra

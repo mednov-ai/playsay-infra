@@ -27,8 +27,8 @@ openai:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
-  model: gpt-6.1-terra
-  reasoningEffort: low
+  model: gpt-6-luna
+  reasoningEffort: medium
 userData:
   existingSecret: playsay-registration
   serviceTokenKey: service-token

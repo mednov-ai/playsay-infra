@@ -23,8 +23,8 @@ openai:
   existingSecret: playsay-openai
   apiKeyKey: api-key
   baseUrl: https://api.openai.com/v1
-  model: gpt-6.1-terra
-  reasoningEffort: low
+  model: gpt-6-luna
+  reasoningEffort: medium
 assignmentIntegration:
   gatewayBaseUrl: http://api-gateway.playsay-dev.svc.cluster.local
 features:
