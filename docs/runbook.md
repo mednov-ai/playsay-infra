@@ -308,6 +308,10 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Dictionary and AI model hotfix — 2026-12-21
+
+Release `01.008.13` aligns the model and reasoning settings for vocabulary, materials and HTML games across DEV and PROD. New illustrations use Flare low. Platform `46c6097a` and infra `478a01d7` are the reviewed release heads. The candidate builds 13 images. Only 12 are deployed in production, where payment remains disabled. Check the named Keycloak container and OIDC before continuing with the other servers and clients. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261221-release-01.008.13-ai.md).
+
 ### Chrome debugging banner notice for shared external activities — 2026-12-16
 
 Release `01.008.12` changes only the web image. On the extension-click step the teacher's lesson page explains Chrome's "started debugging this browser" banner and asks not to press Cancel, which would take control away from participants. The source is `98f3f8db467df11cf3b1f0f54d18be5d64dbd09b` and ready infra is `d86a863d87746f9fa8b4686f1468b4bfd755af24`. A live extension check on the production origins is pending. See the [production verification and rollback](../migrations/ax41/evidence/20261216-release-01.008.12-external-activity-debugger-notice.md).

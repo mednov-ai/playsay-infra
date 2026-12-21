@@ -14,12 +14,12 @@ analysis:
   reasoningEffort: low
   requestTimeout: PT120S
 image:
-  tag: worksheet-import-release-01.008.08-56
-  digest: sha256:5f2b00cb3d6681024c08af209816e9a29d5840f59f3d9d24217c652c3d066cb8
+  tag: worksheet-import-release-01.008.13-62
+  digest: sha256:a585ab188fd76018dd144f8d50d26062716d8ad9632c04906a66e896322d3073
 build:
-  name: worksheet-import-release-01.008.08-56
-  number: '56'
-  branch: release/01.008.08
-  branchLabel: worksheet-import-release-01.008.08
-  commit: f0044fe1aea1073bfd38a0bf46ab906b7c5afda4
-  commitShort: f0044fe1aea1
+  name: worksheet-import-release-01.008.13-62
+  number: '62'
+  branch: release/01.008.13
+  branchLabel: worksheet-import-release-01.008.13
+  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
+  commitShort: 46c6097a5e37
