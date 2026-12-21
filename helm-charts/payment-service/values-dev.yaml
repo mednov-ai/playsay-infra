@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-payment-service
-  tag: "payment-dev-51"
-  digest: sha256:3d378060b92b9037fb3b9f0415981d6eef74164237bfd0c76ab92d1e45ecfff7
+  tag: "payment-dev-52"
+  digest: sha256:7ab20af84c949b70b67beb0b323c4b36aca5e7e7fb5125a36e997f55a694936f
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: payment-dev-51
-  number: "51"
+  name: payment-dev-52
+  number: "52"
   branch: develop
   branchLabel: payment-dev
-  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
-  commitShort: "852db53ad47e"
+  commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154
+  commitShort: "6d1b34f9be64"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
