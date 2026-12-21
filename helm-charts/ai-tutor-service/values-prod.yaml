@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-ai-tutor-service
-  tag: ai-tutor-release-01.008.08-86
-  digest: sha256:b2a326beb394683a2326a2a19794f3b58c3b97cfca2da5e4334bbc41fc36bbb5
+  tag: ai-tutor-release-01.008.13-91
+  digest: sha256:dd897035c0b12137db5238c76ccd624b708cef29a3fffd5fe7924cdd7a469cc6
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: ai-tutor-release-01.008.08-86
-  number: '86'
-  branch: release/01.008.08
-  branchLabel: ai-tutor-release-01.008.08
-  commit: f0044fe1aea1073bfd38a0bf46ab906b7c5afda4
-  commitShort: f0044fe1aea1
+  name: ai-tutor-release-01.008.13-91
+  number: '91'
+  branch: release/01.008.13
+  branchLabel: ai-tutor-release-01.008.13
+  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
+  commitShort: 46c6097a5e37
 service:
   type: ClusterIP
 auth:
