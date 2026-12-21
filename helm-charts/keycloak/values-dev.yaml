@@ -5,18 +5,18 @@ theme:
     - https://dev.online.honeyschool.ru
 image:
   repository: ghcr.io/mednov-ai/playsay-keycloak
-  tag: "keycloak-dev-65"
-  digest: sha256:b716109edfd518804185aadd09a8b102231f52f4dc0613ffac44010304922fe4
+  tag: "keycloak-dev-66"
+  digest: sha256:e650fae0579cc1419677a95f272505ea4583ad17e124007d4b713ce61affe249
   pullPolicy: IfNotPresent
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: keycloak-dev-65
-  number: "65"
+  name: keycloak-dev-66
+  number: "66"
   branch: develop
   branchLabel: keycloak-dev
-  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
-  commitShort: 852db53ad47e
+  commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154
+  commitShort: 6d1b34f9be64
 global:
   security:
     allowInsecureImages: true
