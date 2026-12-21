@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-keyboard-app
-  tag: "key-frontend-release-01.008.09-138"
-  digest: "sha256:2eeaeb0dfa47e0b2c1f6dc32087d1dc5704c4e9b0e7cfd90656e167da4cfaad3"
+  tag: "key-frontend-release-01.008.13-140"
+  digest: "sha256:160261c93df9ca6480d41bdde168fa7acc26c475178f0c3ae818b2f53e47572a"
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: key-frontend-release-01.008.09-138
-  number: "138"
-  branch: release/01.008.09
-  branchLabel: key-frontend-release-01.008.09
-  commit: 5b043adccb296f2190003fde584e16a28b9c84df
-  commitShort: 5b043adccb29
+  name: key-frontend-release-01.008.13-140
+  number: "140"
+  branch: release/01.008.13
+  branchLabel: key-frontend-release-01.008.13
+  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
+  commitShort: 46c6097a5e37
 service:
   type: NodePort
   nodePort: 32087
