@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-game-adapter-service
-  tag: "game-adapter-release-01.008.09-62"
-  digest: "sha256:bfdba8eefa04d4422c6a5067076ed7e53f3a0d7291b2b889142ee76c671e4413"
+  tag: "game-adapter-release-01.008.13-66"
+  digest: "sha256:45b6a7d589b8945b869e2cd426e4d03cf85a2e3878bd21f8564b9492dfe98bd3"
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: game-adapter-release-01.008.09-62
-  number: "62"
-  branch: release/01.008.09
-  branchLabel: game-adapter-release-01.008.09
-  commit: 5b043adccb296f2190003fde584e16a28b9c84df
-  commitShort: 5b043adccb29
+  name: game-adapter-release-01.008.13-66
+  number: "66"
+  branch: release/01.008.13
+  branchLabel: game-adapter-release-01.008.13
+  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
+  commitShort: 46c6097a5e37
 adapter:
   maxOutputTokens: null
   model: gpt-6.2-sol
