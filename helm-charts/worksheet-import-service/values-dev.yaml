@@ -13,12 +13,12 @@ analysis:
   maxRequestsPerDay: 8
 runtime: {javaToolOptions: "-XX:InitialRAMPercentage=20 -XX:MaxRAMPercentage=55 -XX:ActiveProcessorCount=1"}
 image:
-  tag: worksheet-import-dev-59
-  digest: sha256:acc56ddddb76c4c8894fb0a5f9506b5a8871007bcceb1c66d15fd19f44d32d0f
+  tag: worksheet-import-dev-61
+  digest: sha256:38e4655ca361dfeaa49785c646eab43c9c228a4f3c102a13294da144245e569a
 build:
-  name: worksheet-import-dev-59
-  number: "59"
+  name: worksheet-import-dev-61
+  number: "61"
   branch: develop
   branchLabel: worksheet-import-dev
-  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
-  commitShort: 852db53ad47e
+  commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154
+  commitShort: 6d1b34f9be64
