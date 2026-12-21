@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-media-service
-  tag: "media-dev-64"
-  digest: sha256:75ac6b842d863196c04f1686595832c5d2abec49ecb256167e5080b9eb81f81e
+  tag: "media-dev-65"
+  digest: sha256:8b94755bd1fc53f76a160c358637d1a58059f5a1a248f5974d52bbcd6dadb75f
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: media-dev-64
-  number: "64"
+  name: media-dev-65
+  number: "65"
   branch: develop
   branchLabel: media-dev
-  commit: 852db53ad47ecb8fdf926f6f1d242fa56f2bd8be
-  commitShort: "852db53ad47e"
+  commit: 6d1b34f9be6474acd7d3a5c2e5392813d7593154
+  commitShort: "6d1b34f9be64"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
