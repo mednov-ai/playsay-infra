@@ -49,6 +49,10 @@ ai:
       materialDraft: medium
       answerSuggestion: low
       htmlGameMetadata: low
+    homeworkScreening:
+      enabled: true
+      model: gpt-6.1-terra
+      reasoningEffort: low
 database:
   existingSecret: playsay-app-db
   liquibaseEnabled: 'false'

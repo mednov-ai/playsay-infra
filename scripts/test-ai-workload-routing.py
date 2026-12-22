@@ -40,7 +40,13 @@ for target in ("dev", "prod"):
         "OPENAI_HTML_GAME_MODEL": TERRA, "OPENAI_HTML_GAME_REASONING_EFFORT": "low",
         "OPENAI_IMAGE_MODEL": IMAGE,
         "PLAYSAY_LESSON_TRANSLATION_MODEL": "gpt-realtime-translate",
+        "PLAYSAY_HOMEWORK_SCREENING_ENABLED": "true",
+        "OPENAI_HOMEWORK_SCREENING_MODEL": TERRA, "OPENAI_HOMEWORK_SCREENING_REASONING_EFFORT": "low",
     }, ["OPENAI_API_KEY"])
+    # The rollback switch must stop screening without touching the other AI workloads.
+    switched_off = environment("api-gateway", target, "ai.openai.homeworkScreening.enabled=false")
+    verify(switched_off, {"PLAYSAY_HOMEWORK_SCREENING_ENABLED": "false", "OPENAI_MODEL": SOL}, ["OPENAI_API_KEY"])
+    assert "OPENAI_HOMEWORK_SCREENING_MODEL" not in switched_off
     game = environment("game-adapter-service", target)
     verify(game, {"OPENAI_MODEL": SOL, "OPENAI_REASONING_EFFORT": "medium"}, ["OPENAI_API_KEY"])
     if target == "dev":
@@ -82,6 +88,6 @@ for target in ("dev", "prod"):
         assert ("PLAYSAY_AI_TUTOR_OPENAI_API_KEY" in tutor) == (enabled or drain)
 
 legacy = environment("api-gateway", None, "ai.openai.enabled=true", "ai.openai.model=legacy-model")
-verify(legacy, {"OPENAI_MODEL": "legacy-model"})
+verify(legacy, {"OPENAI_MODEL": "legacy-model", "PLAYSAY_HOMEWORK_SCREENING_ENABLED": "false"})
 assert not any(name in legacy for name in ("OPENAI_MATERIAL_DRAFT_MODEL", "OPENAI_ANSWER_SUGGESTION_MODEL", "OPENAI_HTML_GAME_MODEL"))
 print("AI workload routing renders correctly for DEV, PROD and legacy gateway overrides.")

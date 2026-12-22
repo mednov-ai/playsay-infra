@@ -2538,6 +2538,45 @@ KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n "$TARGET_NAMESPACE" get deploy v
 
 Verify the operation-specific model/effort pairs above using `python3 scripts/test-ai-workload-routing.py` and the deployed image revision. Production uses its pinned numeric release until separately promoted. Check both service image revisions before enabling the model. The older gateway can still convert results to small JPEGs. In an authorized smoke test, reopen a legacy JPEG and a newly generated material image through the authenticated asset route. Verify a new vocabulary candidate through the reviewer route without publishing it as a shared asset. Confirm PNG, dimensions and opacity for both new images. Run authenticated smokes for material draft, answer suggestions, HTML-game metadata and vocabulary suggestions; record no prompt, user content or secret values.
 
+### Homework evidence and first AI check
+
+Status: candidate, not accepted on DEV or PROD. The source is a hotfix on top of production platform `46c6097a` (`release/01.008.13`). It is integrated into `develop` first and checked on DEV. The numeric production release and its promotion need their own authorization.
+
+The gateway records homework attempt evidence, a review state per recipient and a first AI check of submitted picture worksheets. The owner decided on 2026-12-21 that the AI check runs in PROD from the moment of delivery. Settings are in `helm-charts/api-gateway/values-{dev,prod}.yaml` under `ai.openai.homeworkScreening`. The model is `gpt-6.1-terra` with low effort, and the key is the existing `playsay-openai` secret.
+
+Delivery order:
+
+1. Apply gateway migration `2026-12-21-001-homework-evidence.xml` through the approved Jenkins migration stage. It only adds tables and columns. It also marks when evidence collection started and puts every already submitted material homework that has no review decision into the review queue.
+2. Roll out `api-gateway`, then `web-app`. The previous web client keeps working with the new gateway, but sends no activity signals.
+3. Ship the updated `specs/contracts/security-reliability.md` before the PROD rollout.
+
+Render check before delivery:
+
+```bash
+python3 scripts/test-ai-workload-routing.py
+```
+
+Check the running configuration. This prints no secret:
+
+```bash
+KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl -n "$TARGET_NAMESPACE" get deploy api-gateway \
+  -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' | grep -E 'HOMEWORK_SCREENING'
+```
+
+Check the queue. The query is read-only and returns counts only:
+
+```sql
+begin read only;
+select status, count(*), min(created_at) as oldest from homework_screening_job group by status;
+rollback;
+```
+
+Acceptance: a test student opens and closes one homework, submits one empty worksheet and one marked worksheet, and plays one HTML game. The teacher sees the evidence, the pending count, the empty mark, the AI note and the progress indicator, then accepts one work and returns another. Delete the test users through user management. Record no names, worksheet content, prompts or model output.
+
+Switch the AI check off when it exposes data outside its contract, when its jobs mostly fail for more than 30 minutes, or when its cost is unexpected. Set `ai.openai.homeworkScreening.enabled: false` for the environment in Git and let ArgoCD roll the gateway. Submission and manual review keep working, and finished AI notes stay readable.
+
+Roll back the images when submission fails or the homework tab does not open. Return `web-app` first, then `api-gateway`. Keep the new tables and columns: the previous gateway ignores them.
+
 ## Teacher material catalog and background classification
 
 The API gateway's normal schema migration creates the search projection, page occurrence index, presentation history and resumable classification queue. Use the existing schema convergence procedure for the target environment. Uploads continue to use their existing material and asset IDs. There is no separate file-copy or AI migration command.
