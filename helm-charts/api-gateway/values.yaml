@@ -76,6 +76,11 @@ ai:
       materialDraft: medium
       answerSuggestion: low
       htmlGameMetadata: low
+    # First AI check of submitted picture worksheets. Sends the sheet with the learner's marks, never names or ids.
+    homeworkScreening:
+      enabled: false
+      model: ""
+      reasoningEffort: low
 
 database:
   enabled: true

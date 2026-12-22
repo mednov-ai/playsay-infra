@@ -140,6 +140,14 @@ spec:
               value: {{ .Values.ai.openai.reasoning.answerSuggestion | quote }}
             - name: OPENAI_HTML_GAME_REASONING_EFFORT
               value: {{ .Values.ai.openai.reasoning.htmlGameMetadata | quote }}
+            - name: PLAYSAY_HOMEWORK_SCREENING_ENABLED
+              value: {{ .Values.ai.openai.homeworkScreening.enabled | quote }}
+            {{- if .Values.ai.openai.homeworkScreening.enabled }}
+            - name: OPENAI_HOMEWORK_SCREENING_MODEL
+              value: {{ required "ai.openai.homeworkScreening.model is required when homework screening is enabled" .Values.ai.openai.homeworkScreening.model | quote }}
+            - name: OPENAI_HOMEWORK_SCREENING_REASONING_EFFORT
+              value: {{ .Values.ai.openai.homeworkScreening.reasoningEffort | quote }}
+            {{- end }}
             {{- else }}
             - name: PLAYSAY_AI_PROVIDER
               value: "stub"
