@@ -1,5 +1,5 @@
 schemaVersion: 1
-status: building
+status: ready
 releaseBranch: "release/01.008.14"
 baseRelease: "release/01.008.13"
 basePlatformCommit: "46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0"
@@ -15,4 +15,4 @@ validationSuites:
 dispatcher:
   job: "playsay-platform-dispatch-release"
   build: "154"
-updatedAt: "2026-12-22T13:50:26Z"
+updatedAt: "2026-12-22T14:41:52Z"
