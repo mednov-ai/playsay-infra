@@ -308,6 +308,10 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Homework evidence hotfix — 2026-12-22
+
+Release `01.008.14` is the production baseline. It adds homework attempt evidence, the teacher review queue, the progress view and the first AI check, which is on. Platform `8d362593` and infra `20830c53` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
+
 ### Dictionary and AI model hotfix — 2026-12-21
 
 Release `01.008.13` aligns the model and reasoning settings for vocabulary, materials and HTML games across DEV and PROD. New illustrations use Flare low. Platform `46c6097a` and infra `478a01d7` are the reviewed release heads. The candidate builds 13 images. Only 12 are deployed in production, where payment remains disabled. Check the named Keycloak container and OIDC before continuing with the other servers and clients. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261221-release-01.008.13-ai.md).
@@ -2540,13 +2544,13 @@ Verify the operation-specific model/effort pairs above using `python3 scripts/te
 
 ### Homework evidence and first AI check
 
-Status: candidate, not accepted on DEV or PROD. The source is a hotfix on top of production platform `46c6097a` (`release/01.008.13`). It is integrated into `develop` first and checked on DEV. The numeric production release and its promotion need their own authorization.
+Status 2026-12-22: accepted on DEV and deployed to PROD as `release/01.008.14`. The first real PROD submission and its AI verdict are not verified yet. See the [delivery evidence](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
 
 The gateway records homework attempt evidence, a review state per recipient and a first AI check of submitted picture worksheets. The owner decided on 2026-12-21 that the AI check runs in PROD from the moment of delivery. Settings are in `helm-charts/api-gateway/values-{dev,prod}.yaml` under `ai.openai.homeworkScreening`. The model is `gpt-6.1-terra` with low effort, and the key is the existing `playsay-openai` secret.
 
 Delivery order:
 
-1. Apply gateway migration `2026-12-21-001-homework-evidence.xml` through the approved Jenkins migration stage. It only adds tables and columns. It also marks when evidence collection started and puts every already submitted material homework that has no review decision into the review queue.
+1. Apply gateway migration `2026-12-21-001-homework-evidence.xml` through the approved Jenkins migration stage on DEV and the bounded Liquibase Job on PROD. It only adds tables and columns. It also marks when evidence collection started and puts every already submitted material homework that has no review decision into the review queue.
 2. Roll out `api-gateway`, then `web-app`. The previous web client keeps working with the new gateway, but sends no activity signals.
 3. Ship the updated `specs/contracts/security-reliability.md` before the PROD rollout.
 
