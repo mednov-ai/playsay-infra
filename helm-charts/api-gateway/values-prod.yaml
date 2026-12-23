@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-api-gateway
-  tag: api-release-01.008.14-301
-  digest: sha256:e5f1e25e0d9747d98f34d7185274d3785b844aeba8198ca2a10f2296858c2261
+  tag: api-release-01.008.15-304
+  digest: sha256:88a3e4c8e9839ff5debfff048bb71e665a871ad6ef7dee920f343f15000295a0
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: api-release-01.008.14-301
-  number: '301'
-  branch: release/01.008.14
-  branchLabel: api-release-01.008.14
-  commit: 8d36259310dc190a15ff2ae78d61b4a71025b550
-  commitShort: 8d36259310dc
+  name: api-release-01.008.15-304
+  number: '304'
+  branch: release/01.008.15
+  branchLabel: api-release-01.008.15
+  commit: 239733987d502446ed3a67981e70d66d009f648a
+  commitShort: 239733987d50
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
