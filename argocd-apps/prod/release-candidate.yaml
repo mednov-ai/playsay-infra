@@ -1,29 +1,17 @@
 schemaVersion: 1
-status: ready
-releaseBranch: "release/01.008.13"
-baseRelease: "release/01.008.12"
-basePlatformCommit: "98f3f8db467df11cf3b1f0f54d18be5d64dbd09b"
+status: building
+releaseBranch: "release/01.008.15"
+baseRelease: "release/01.008.14"
+basePlatformCommit: "8d36259310dc190a15ff2ae78d61b4a71025b550"
 releaseKind: "hotfix"
-integratedDevCommit: "46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0"
-baseInfraCommit: "b349c94b1a0ddf988d58dc66ec1e29e4776523e1"
-platformCommit: "46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0"
+integratedDevCommit: "239733987d502446ed3a67981e70d66d009f648a"
+baseInfraCommit: "20830c53da721627b9da9eb9efa214c407674384"
+platformCommit: "239733987d502446ed3a67981e70d66d009f648a"
 affectedTargets:
   - "api-gateway"
-  - "ai-tutor-service"
-  - "worksheet-import-service"
-  - "vocabulary-service"
   - "web-app"
-  - "game-adapter-service"
-  - "media-service"
-  - "payment-service"
-  - "registration-service"
-  - "email-service"
-  - "keycloak"
-  - "keyboard-service"
-  - "keyboard-app"
 validationSuites:
-  - "ci-contracts"
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "153"
-updatedAt: "2026-12-21T15:07:20Z"
+  build: "155"
+updatedAt: "2026-12-23T23:13:50Z"
