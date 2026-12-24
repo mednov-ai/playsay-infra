@@ -1,17 +1,17 @@
 schemaVersion: 1
-status: ready
+status: building
 releaseBranch: "release/01.008.15"
 baseRelease: "release/01.008.14"
 basePlatformCommit: "8d36259310dc190a15ff2ae78d61b4a71025b550"
 releaseKind: "hotfix"
-integratedDevCommit: "239733987d502446ed3a67981e70d66d009f648a"
-baseInfraCommit: "20830c53da721627b9da9eb9efa214c407674384"
-platformCommit: "239733987d502446ed3a67981e70d66d009f648a"
+integratedDevCommit: "5a4a5af082d7a20d4e095691c6b87d865709e36d"
+baseInfraCommit: "08c33bb9aab8c3e700bf9f2bbf36de51ee4dc314"
+platformCommit: "5a4a5af082d7a20d4e095691c6b87d865709e36d"
 affectedTargets:
   - "api-gateway"
   - "web-app"
 validationSuites:
 dispatcher:
   job: "playsay-platform-dispatch-release"
-  build: "155"
-updatedAt: "2026-12-24T00:04:19Z"
+  build: "156"
+updatedAt: "2026-12-24T07:25:40Z"
