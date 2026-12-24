@@ -310,7 +310,9 @@ Release `01.007.30` changes the web image for group lesson cameras. The source i
 
 ### Homework evidence hotfix — 2026-12-22
 
-Release `01.008.14` is the production baseline. It adds homework attempt evidence, the teacher review queue, the progress view and the first AI check, which is on. Platform `8d362593` and infra `20830c53` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
+Release `01.008.15` is the production baseline. It lets a visitor without an account ask to join an open lesson by its link and gives an admitted guest the material, games and board of that lesson. Platform `8a180323` and infra `ba898221` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. The guest path in a live production lesson is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261224-release-01.008.15-lesson-link-guest-request.md).
+
+The preceding release `01.008.14` adds homework attempt evidence, the teacher review queue, the progress view and the first AI check, which is on. Platform `8d362593` and infra `20830c53` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
 
 ### Dictionary and AI model hotfix — 2026-12-21
 
