@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-release-01.008.14-541"
-  digest: "sha256:9ff71323ea51313b7b2f5bcb54e8da72836039e2ac1c0660e382c3aa0f413ad9"
+  tag: "web-release-01.008.15-543"
+  digest: "sha256:eabb7b3629f1df760727be5960648a393f89681dcff34c578337342432f4d22e"
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-release-01.008.14-541
-  number: "541"
-  branch: release/01.008.14
-  branchLabel: web-release-01.008.14
-  commit: 8d36259310dc190a15ff2ae78d61b4a71025b550
-  commitShort: "8d36259310dc"
+  name: web-release-01.008.15-543
+  number: "543"
+  branch: release/01.008.15
+  branchLabel: web-release-01.008.15
+  commit: 239733987d502446ed3a67981e70d66d009f648a
+  commitShort: "239733987d50"
 service:
   type: NodePort
   nodePort: 32083
