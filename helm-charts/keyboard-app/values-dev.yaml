@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-keyboard-app
-  tag: "key-frontend-hotfix-vocabulary-practice-core-develop-141"
-  digest: sha256:5e2221e7f006cbfdc61e12796329ca834ef0c2fc9978641340d76bab0ccf1b8d
+  tag: "key-frontend-dev-142"
+  digest: sha256:2cdc246106c8999b87d2847813cd28b5209909a14677efff57172e6831460faa
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: key-frontend-hotfix-vocabulary-practice-core-develop-141
-  number: "141"
-  branch: hotfix/vocabulary-practice-core-develop
-  branchLabel: key-frontend-hotfix-vocabulary-practice-core-develop
-  commit: a8d48cd37a6051dc1ccd20380c44ee6f79973c24
-  commitShort: a8d48cd37a60
+  name: key-frontend-dev-142
+  number: "142"
+  branch: develop
+  branchLabel: key-frontend-dev
+  commit: b03e9b11d3794ae2aa1dbdfedce2ab1c04206543
+  commitShort: b03e9b11d379
 service:
   type: NodePort
   nodePort: 32087
