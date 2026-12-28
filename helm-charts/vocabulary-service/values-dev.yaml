@@ -1,10 +1,10 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-vocabulary-service
-  tag: "vocabulary-hotfix-vocabulary-practice-core-develop-109"
-  digest: sha256:46f40a21536f405831890cc1d34998a19f9e24180741a130e2ccddc0d4dc663f
+  tag: "vocabulary-dev-110"
+  digest: sha256:5c33b2991d831b752d2a32933a1c2de391b1666330718eb7e27e7945bb16c97c
 imagePullSecrets:
   - name: ghcr-pull-secret
-build: {name: vocabulary-hotfix-vocabulary-practice-core-develop-109, number: "109", branch: hotfix/vocabulary-practice-core-develop, branchLabel: vocabulary-hotfix-vocabulary-practice-core-develop, commit: 447e7abb9161bd7836b576ed4726467b4f648048, commitShort: 447e7abb9161}
+build: {name: vocabulary-dev-110, number: "110", branch: develop, branchLabel: vocabulary-dev, commit: b03e9b11d3794ae2aa1dbdfedce2ab1c04206543, commitShort: b03e9b11d379}
 service: {type: ClusterIP}
 updateStrategy:
   type: RollingUpdate
