@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-web-app
-  tag: "web-hotfix-vocabulary-practice-core-develop-548"
-  digest: sha256:41cfbe33b15c9417700850ebc108aa43e4d4ce5d49bb95c5678476957a43c64a
+  tag: "web-dev-549"
+  digest: sha256:920217b55e6e912f18c0b812d4d15d1d5063fb0933b9dcb1b6a217b228149268
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: web-hotfix-vocabulary-practice-core-develop-548
-  number: "548"
-  branch: hotfix/vocabulary-practice-core-develop
-  branchLabel: web-hotfix-vocabulary-practice-core-develop
-  commit: 7da4a9e5d3655087a62f57bc84ed962efdb92255
-  commitShort: "7da4a9e5d365"
+  name: web-dev-549
+  number: "549"
+  branch: develop
+  branchLabel: web-dev
+  commit: b03e9b11d3794ae2aa1dbdfedce2ab1c04206543
+  commitShort: "b03e9b11d379"
 service:
   type: NodePort
   nodePort: 32083
