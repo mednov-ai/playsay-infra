@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-vocabulary-service
-  tag: vocabulary-release-01.008.13-106
-  digest: sha256:e35c618d55bf8094bf5867231418871341aa64ee53a4622e65f69bb9f60f51da
+  tag: vocabulary-release-01.008.16-111
+  digest: sha256:ff9ad93cad05f468db0b97110591510d64c923ad7cbd380325ccf4dd0ad03750
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: vocabulary-release-01.008.13-106
-  number: '106'
-  branch: release/01.008.13
-  branchLabel: vocabulary-release-01.008.13
-  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
-  commitShort: 46c6097a5e37
+  name: vocabulary-release-01.008.16-111
+  number: '111'
+  branch: release/01.008.16
+  branchLabel: vocabulary-release-01.008.16
+  commit: ff795dcce12b48945b2ffa5a5fcd26d97d9627ea
+  commitShort: ff795dcce12b
 service:
   type: ClusterIP
 updateStrategy:
