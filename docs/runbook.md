@@ -1505,6 +1505,15 @@ Use only coarse stages when diagnosing a failure: `CLIENT_VALIDATION_BLOCKED`, `
 kubectl -n playsay-dev logs deploy/registration-service --since=30m | grep 'event=password_reset_request outcome='
 ```
 
+The password change itself and the lesson email code have their own events. Read them the same way in the target environment:
+
+```bash
+kubectl -n playsay-dev logs deploy/registration-service --since=30m | grep 'event=password_reset outcome='
+kubectl -n playsay-dev logs deploy/api-gateway --since=30m | grep 'event=lesson_email_code outcome='
+```
+
+The reset outcomes are `PASSWORD_CHANGED`, `RATE_LIMITED`, `PASSWORD_POLICY`, `CODE_USED`, `CODE_INVALID`, `CODE_EXPIRED`, `ATTEMPTS_EXHAUSTED` and `ACCOUNT_NOT_ACTIVE`; the visitor sees the last four as one invalid-code answer. The lesson outcomes are `RATE_LIMITED`, `COOLDOWN`, `NOT_ELIGIBLE`, `IDENTITY_LOOKUP_FAILED`, `EMAIL_DELIVERY_FAILED` and `CODE_SENT`; the two failure outcomes may include only the exception class. The visitor sees the same answer for all of them, so a report of a missing email starts from this event. `CODE_SENT` means that email-service accepted the message, not that it was delivered.
+
 Correlate only the run timestamp with gateway/registration/email/Keycloak health and Mailjet delivery status; never add email, username, subject, reset code/hash, password, URL, provider identifier/body, secret or exception message to the event. A `CLIENT_VALIDATION_BLOCKED` result means no start request was sent. A successful page load or healthy pod does not satisfy registration acceptance.
 
 For a password-recovery hotfix, accept the exact `develop` source on dev first, merge both platform and infra changes, and create the next unused fixed-width numeric release. The candidate includes the reviewed Keycloak theme desired state and rebuilds only affected platform modules. After the normal pre-release backup and manual migration gate, promote only the `ready` numeric infra branch through ArgoCD. If the hotfix regresses only form validation/presentation or login-link continuity, return the production web/Keycloak desired state to the previous numeric release through GitOps. If password-reset state, email dispatch or Keycloak mutation regresses, roll back registration-service as well. Re-run the retained valid/invalid link/form tests and disposable reset smoke after rollback; never restore protected legacy origins as a shortcut.
