@@ -308,11 +308,15 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Vocabulary practice hotfix — 2026-12-29
+
+Release `01.008.16` is the production baseline. It reworks vocabulary practice: new words appear in every session, intervals follow `adaptive-v2`, and answers are checked less strictly. Platform `ff795dcc` and infra `d2c77bda` are the release heads. Only vocabulary-service, web-app and keyboard-app changed, without a migration. A signed-in practice on production is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.16-vocabulary-practice.md).
+
 ### Homework evidence hotfix — 2026-12-22
 
-Release `01.008.15` is the production baseline. It lets a visitor without an account ask to join an open lesson by its link and gives an admitted guest the material, games and board of that lesson. Platform `8a180323` and infra `ba898221` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. The guest path in a live production lesson is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261224-release-01.008.15-lesson-link-guest-request.md).
+The preceding release `01.008.15` lets a visitor without an account ask to join an open lesson by its link and gives an admitted guest the material, games and board of that lesson. Platform `8a180323` and infra `ba898221` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. The guest path in a live production lesson is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261224-release-01.008.15-lesson-link-guest-request.md).
 
-The preceding release `01.008.14` adds homework attempt evidence, the teacher review queue, the progress view and the first AI check, which is on. Platform `8d362593` and infra `20830c53` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
+Release `01.008.14` before it adds homework attempt evidence, the teacher review queue, the progress view and the first AI check, which is on. Platform `8d362593` and infra `20830c53` are the release heads. Only api-gateway and web-app changed, with one additive gateway migration. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261222-release-01.008.14-homework-evidence.md).
 
 ### Dictionary and AI model hotfix — 2026-12-21
 
