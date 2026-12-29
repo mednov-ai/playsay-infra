@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-registration-service
-  tag: registration-release-01.008.13-102
-  digest: sha256:f7f730af1584db17815fa232143d17d70fcf60c4c5b0fd78a460c49be0492278
+  tag: registration-release-01.008.17-106
+  digest: sha256:ddd04a2533f93d558571971c947a6fd15ae360e15700af12ff0dbc7d4f8a07b7
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: registration-release-01.008.13-102
-  number: '102'
-  branch: release/01.008.13
-  branchLabel: registration-release-01.008.13
-  commit: 46c6097a5e37d146bb80c3aa1a0051eb58dfc8a0
-  commitShort: 46c6097a5e37
+  name: registration-release-01.008.17-106
+  number: '106'
+  branch: release/01.008.17
+  branchLabel: registration-release-01.008.17
+  commit: 5d2bd73df717111bf50d38914d9d0881298f25c3
+  commitShort: 5d2bd73df717
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
