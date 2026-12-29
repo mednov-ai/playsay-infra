@@ -308,13 +308,17 @@ Release `01.007.29` changes the web image for individual lessons with image mate
 
 Release `01.007.30` changes the web image for group lesson cameras. The source is `871be4c203fca4a78290993b661738bbaf519e27` and ready infra is `8fc9595e7cf78c26a84f6563365bc214a76bb9e8`. See [release verification and rollback](../migrations/ax41/evidence/20261124-release-01.007.30-group-video-production.md).
 
+### Vocabulary start hotfix — 2026-12-29
+
+Release `01.008.18` is the production baseline. Opening the dictionary or starting a practice no longer fails when another request prepares the same new words. Platform `5b9b7f09` and infra `416cde6d` are the release heads. Only vocabulary-service changed, without a migration. A signed-in practice on production is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.18-vocabulary-start.md).
+
 ### Email code recovery hotfix — 2026-12-29
 
-Release `01.008.17` is the production baseline. A mistyped email code no longer ends a password reset or lesson entry: the page names the reason, keeps the code usable within its limits and confirms success. Platform `5d2bd73d` and infra `1aaeee03` are the release heads. Only api-gateway, registration-service and web-app changed, without a migration. Neither scenario has been repeated on production with a real mailbox yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.17-email-code-recovery.md).
+The preceding release `01.008.17` changes email codes. A mistyped email code no longer ends a password reset or lesson entry: the page names the reason, keeps the code usable within its limits and confirms success. Platform `5d2bd73d` and infra `1aaeee03` are the release heads. Only api-gateway, registration-service and web-app changed, without a migration. Neither scenario has been repeated on production with a real mailbox yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.17-email-code-recovery.md).
 
 ### Vocabulary practice hotfix — 2026-12-29
 
-The preceding release `01.008.16` reworks vocabulary practice: new words appear in every session, intervals follow `adaptive-v2`, and answers are checked less strictly. Platform `ff795dcc` and infra `d2c77bda` are the release heads. Only vocabulary-service, web-app and keyboard-app changed, without a migration. A signed-in practice on production is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.16-vocabulary-practice.md).
+Release `01.008.16` reworks vocabulary practice: new words appear in every session, intervals follow `adaptive-v2`, and answers are checked less strictly. Platform `ff795dcc` and infra `d2c77bda` are the release heads. Only vocabulary-service, web-app and keyboard-app changed, without a migration. A signed-in practice on production is not verified yet. See the [production checks, limits and rollback](../migrations/ax41/evidence/20261229-release-01.008.16-vocabulary-practice.md).
 
 ### Homework evidence hotfix — 2026-12-22
 
