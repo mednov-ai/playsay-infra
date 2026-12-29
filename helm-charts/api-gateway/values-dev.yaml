@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-api-gateway
-  tag: "api-hotfix-email-code-recovery-develop-309"
-  digest: sha256:361ea12b5faa7bcd8c00f016675524c97d0079756b565d7c3b70b9b5a7014bf9
+  tag: "api-dev-310"
+  digest: sha256:1b9ebf64c71e2bf2253f5d73780aa12e657f1d40a5b95a0ee0bba0571641e7c2
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: api-hotfix-email-code-recovery-develop-309
-  number: "309"
-  branch: hotfix/email-code-recovery-develop
-  branchLabel: api-hotfix-email-code-recovery-develop
-  commit: 60228e866a4155ada00e93d2b33299ebd9c54c03
-  commitShort: "60228e866a41"
+  name: api-dev-310
+  number: "310"
+  branch: develop
+  branchLabel: api-dev
+  commit: 0b168492c45ecdab4dbdc1cf2f293860cda4442b
+  commitShort: "0b168492c45e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
