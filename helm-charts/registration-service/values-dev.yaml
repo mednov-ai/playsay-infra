@@ -1,16 +1,16 @@
 image:
   repository: ghcr.io/mednov-ai/playsay-registration-service
-  tag: "registration-hotfix-email-code-recovery-develop-104"
-  digest: sha256:971277d9b350b93584c013c985b5584921f20fb5552ccac0606270654a1e9f3d
+  tag: "registration-dev-105"
+  digest: sha256:a0fee28dcd2dfe49a655a3430c45e45208d933ba0e4a00c552a67b76d1b78169
 imagePullSecrets:
   - name: ghcr-pull-secret
 build:
-  name: registration-hotfix-email-code-recovery-develop-104
-  number: "104"
-  branch: hotfix/email-code-recovery-develop
-  branchLabel: registration-hotfix-email-code-recovery-develop
-  commit: 2208032f42675fb475d8e0b07e389da9586eecf4
-  commitShort: "2208032f4267"
+  name: registration-dev-105
+  number: "105"
+  branch: develop
+  branchLabel: registration-dev
+  commit: 0b168492c45ecdab4dbdc1cf2f293860cda4442b
+  commitShort: "0b168492c45e"
 updateStrategy:
   type: RollingUpdate
   rollingUpdate:
